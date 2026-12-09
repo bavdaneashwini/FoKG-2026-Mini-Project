@@ -1,0 +1,68 @@
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# IDE settings
+.vscode/
+.idea/
+
+# Large knowledge graph files
+datasets/*.nt
+datasets/*.nt.tmp
+
+# Course datasets
+datasets/train-data-26.txt
+datasets/test-data-26.txt
+
+# Downloaded DBpedia cache
+datasets/dbpedia_cache/
+
+# Trained models and checkpoints
+datasets/trainedModel/
+*.pth
+*.pt
+*.joblib
+*.npz
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+
+# Secrets
+.env
+.env.*
+
+# Data distribution archives
+artifacts/
+
+.venv-clean/
+
+# Previous-year prediction files
+resultFile/predictedResult.ttl
+resultFile/result_0.ttl
+resultFile/result_1.ttl
+
+/Screenshot*.png
+
+# Local historical experiment backups
+experiments/legacy_web/
+experiments/baseline/
+experiments/v2/
+experiments/v3_direct/
+
+# Final experiment backup copies
+experiments/final/*.py
+experiments/final/*.ttl
