@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "evidence.html" import show_evidence %}
+{% block title %}Error Analysis{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h1>Error Analysis</h1>
+  <p>Inspect disagreements between the team's predictions and the FoKG training labels. Expand a row to see the available graph evidence.</p>
+</header>
+{% if not available or not selected %}
+  <section class="panel empty"><h2>Error report unavailable</h2><p>Generate the local benchmark reports with <code>python -m experiments.redirect_evaluation.run</code>.</p></section>
+{% else %}
+  <div class="metric-grid error-metrics" aria-label="Training confusion totals for the selected predicate">
+    {% for key, label in [('tp','True positives'), ('tn','True negatives'), ('fp','False positives'), ('fn','False negatives')] %}
+      <div class="metric"><span>{{ label }}</span><strong>{{ selected[key] }}</strong></div>
+    {% endfor %}
+  </div>
+  <section class="panel filter-panel">
+    <form class="filters error-filters" method="get">
+      <label>Search statements<input type="search" name="q" value="{{ query }}" placeholder="Statement ID or entity" maxlength="250"></label>
+      <label>Predicate<select name="predicate"><option value="all">All predicates</option>{% for key in predicates %}<option value="{{ key }}"{% if key == predicate %} selected{% endif %}>{{ key|rdf_name }}</option>{% endfor %}</select></label>
+      <label>Category<select name="category">{% for key,item in categories.items() %}<option value="{{ key }}"{% if key == category %} selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+      <button type="submit">Apply filters</button>
+    </form>
+    <div class="download-row"><a class="button secondary" href="{{ url_for('errors_download', predicate=predicate, category=category, q=query) }}">Download filtered CSV</a><a href="{{ url_for('errors') }}">Reset filters</a></div>
+  </section>
+  <p class="scope" role="status">{{ rows|length }} matching {{ 'record' if rows|length == 1 else 'records' }}</p>
+  {% if rows %}
+    <section class="panel">
+      <div class="scroll"><table class="data-table error-table">
+        <thead><tr><th scope="col">ID</th><th scope="col">Subject</th><th scope="col">Predicate</th><th scope="col">Object</th><th scope="col">Training label</th><th scope="col">Prediction</th><th scope="col">Category</th><th scope="col">Verification and evidence</th></tr></thead>
+        <tbody>{% for row in rows %}
+          <tr>
+            <th scope="row"><code title="{{ row.statement_id }}">{{ row.statement_id|rdf_name }}</code></th>
+            <td title="{{ row.subject }}">{{ row.subject|rdf_name }}</td>
+            <td title="{{ row.predicate }}">{{ row.predicate|rdf_name }}</td>
+            <td title="{{ row.object }}">{{ row.object|rdf_name }}</td>
+            <td>{{ row.label }}</td><td>{{ row.decision }}</td>
+            <td>{{ 'False positive' if row.error == 'fp' else 'False negative' }}</td>
+            <td><details><summary>{{ statuses[row.method] }}</summary>{{ show_evidence(row) }}</details></td>
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+    </section>
+  {% else %}
+    <section class="panel empty"><h2>No records match these filters</h2><p>Try another predicate, search term, or error category.</p></section>
+  {% endif %}
+{% endif %}
+{% endblock %}
