@@ -1,0 +1,41 @@
+{
+  "task": "Fact Checking",
+  "splits": [
+    {
+      "dataset": "FoKG 2026 Train",
+      "baseline": {
+        "system": "Bavdane",
+        "roc_auc": 0.9264,
+        "url": "https://gerbil-kbc.aksw.org/gerbil/experiment?id=202612090007"
+      },
+      "integrated": {
+        "system": "FoKG2026_IntegratedV3_Either_Train",
+        "strategy": "either",
+        "roc_auc": 0.9369,
+        "url": "https://gerbil-kbc.aksw.org/gerbil/experiment?id=202612120000",
+        "screenshot": "screenshots/gerbil_integrated_train.png",
+        "prediction_file": "resultFile/result_train.ttl",
+        "local_prediction_sha256": "d60d4d88a47cb547ef2f2ea0bf684fbf41c96c809850b9a9dd216e9047e92db5",
+        "prediction_count": 765
+      }
+    },
+    {
+      "dataset": "FoKG 2026 Test",
+      "baseline": {
+        "system": "Bavdane",
+        "roc_auc": 0.9080,
+        "url": "https://gerbil-kbc.aksw.org/gerbil/experiment?id=202612090008"
+      },
+      "integrated": {
+        "system": "FoKG2026_IntegratedV3_Either_Test",
+        "strategy": "either",
+        "roc_auc": 0.9264,
+        "url": "https://gerbil-kbc.aksw.org/gerbil/experiment?id=202612120001",
+        "screenshot": "screenshots/gerbil_integrated_test.png",
+        "prediction_file": "resultFile/result.ttl",
+        "local_prediction_sha256": "6a23bccb1648819eddd20dda90d05ddf425ab6100bac0f2aab19484f297a469c",
+        "prediction_count": 327
+      }
+    }
+  ]
+}

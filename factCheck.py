@@ -1,450 +1,163 @@
+"""Generate separate, validated GERBIL predictions for the FoKG team project."""
 
-"""
-Fact Checker V3.1 - FoKG 2026
-
-Direct knowledge graph membership baseline.
-
-Uses the enriched reference KG.
-No internet requests.
-No TransE retraining.
-No classifier training.
-
-External DBpedia knowledge must be permitted
-under the course rules.
-"""
-
+import argparse
+from dataclasses import dataclass
+from hashlib import sha256
+import json
 import os
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
-import numpy as np
+from rdflib import Graph, Literal, RDF, URIRef, XSD
 
-from rdflib import Graph, RDF, URIRef, XSD
+from evaluation_metrics import evaluate
+from prediction import DEFAULT_STRATEGY, FactChecker, STRATEGIES, validate_triple
 
-from sklearn.metrics import (
-    roc_auc_score,
-    accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    confusion_matrix
-)
-
-
-# ============================================================
-# CONFIGURATION
-# ============================================================
-
-REFERENCE_KG = "datasets/reference-kg-v3.nt"
-
-TRAIN_FILE = "datasets/train-data-26.txt"
-TEST_FILE = "datasets/test-data-26.txt"
-
-OUTPUT_DIR = "resultFile"
-
-TRAIN_RESULT = os.path.join(
-    OUTPUT_DIR,
-    "result_train.ttl"
-)
-
-TEST_RESULT = os.path.join(
-    OUTPUT_DIR,
-    "result.ttl"
-)
-
-TRUTH_VALUE = URIRef(
-    "http://swc2017.aksw.org/hasTruthValue"
-)
-
-os.makedirs(OUTPUT_DIR, exist_ok=True)
-
-print("=" * 80)
-print("FACT CHECKER V3.1 - DIRECT KG BASELINE")
-print("=" * 80)
+ROOT = Path(__file__).resolve().parent
+REFERENCE_KG = ROOT / "datasets/reference-kg-v3.nt"
+TRAIN_FILE = ROOT / "datasets/train-data-26.txt"
+TEST_FILE = ROOT / "datasets/test-data-26.txt"
+TRUTH_VALUE = URIRef("http://swc2017.aksw.org/hasTruthValue")
+SUBMISSION_DIR = (ROOT / "resultFile").resolve()
+BASELINE_DIR = (ROOT / "experiments/redirect_evaluation/baseline").resolve()
+GERBIL_RESULTS = ROOT / "experiments/redirect_evaluation/reports/gerbil_results.json"
+OUTPUT_NAMES = ("result_train.ttl", "result.ttl")
 
 
-# ============================================================
-# 1. LOAD DATASETS
-# ============================================================
+@dataclass(frozen=True)
+class Claim:
+    statement_id: URIRef
+    triple: tuple
+    label: int | None
 
-def load_facts(path, load_truth=True):
 
-    graph = Graph()
-    graph.parse(path, format="nt")
-
-    facts = []
-
-    for stmt in graph.subjects(
-        RDF.type,
-        RDF.Statement
-    ):
-
-        s = graph.value(stmt, RDF.subject)
-        p = graph.value(stmt, RDF.predicate)
-        o = graph.value(stmt, RDF.object)
-
-        if s is None or p is None or o is None:
-
-            raise ValueError(
-                f"Incomplete statement: {stmt}"
-            )
-
+def load_claims(path, labeled):
+    graph = Graph().parse(path, format="nt")
+    claims = []
+    for statement in sorted(graph.subjects(RDF.type, RDF.Statement, unique=True), key=str):
+        terms = [graph.value(statement, part, any=False) for part in (RDF.subject, RDF.predicate, RDF.object)]
+        if not isinstance(statement, URIRef) or not all(isinstance(term, URIRef) for term in terms):
+            raise ValueError(f"Expected RDF identifiers for {statement}")
         label = None
-
-        if load_truth:
-
-            truth = graph.value(
-                stmt,
-                TRUTH_VALUE
-            )
-
-            if truth is None:
-
-                raise ValueError(
-                    f"Missing truth value: {stmt}"
-                )
-
-            label = float(truth)
-
-            if label not in (0.0, 1.0):
-
-                raise ValueError(
-                    f"Invalid label: {label}"
-                )
-
-        facts.append((
-            str(stmt),
-            str(s),
-            str(p),
-            str(o),
-            label
-        ))
-
-    return sorted(
-        facts,
-        key=lambda fact: fact[0]
-    )
+        if labeled:
+            value = graph.value(statement, TRUTH_VALUE, any=False)
+            if value is None or float(value) not in (0.0, 1.0):
+                raise ValueError(f"Expected a binary truth label for {statement}")
+            label = int(float(value))
+        claims.append(Claim(statement, validate_triple(*terms), label))
+    if not claims:
+        raise ValueError(f"No statements in {path}")
+    return claims
 
 
-print("\n[1] Loading datasets...")
-
-train_facts = load_facts(
-    TRAIN_FILE,
-    load_truth=True
-)
-
-test_facts = load_facts(
-    TEST_FILE,
-    load_truth=False
-)
-
-print("Training facts:", len(train_facts))
-print("Testing facts:", len(test_facts))
-
-assert len(train_facts) == 765
-assert len(test_facts) == 327
+def read_predictions(path):
+    graph = Graph().parse(path, format="nt")
+    scores = {}
+    for statement, predicate, value in graph:
+        if (not isinstance(statement, URIRef) or predicate != TRUTH_VALUE or
+                not isinstance(value, Literal) or value.datatype != XSD.double or
+                not 0 <= float(value) <= 1 or statement in scores):
+            raise ValueError(f"Invalid GERBIL prediction for {statement}")
+        scores[statement] = float(value)
+    return scores
 
 
-# ============================================================
-# 2. LOAD ENRICHED KNOWLEDGE GRAPH
-# ============================================================
-
-print("\n[2] Loading enriched knowledge graph...")
-
-kg = Graph()
-
-kg.parse(
-    REFERENCE_KG,
-    format="nt"
-)
-
-print("Reference KG triples:", len(kg))
+def serialize_predictions(claims, scores):
+    if len(claims) != len(scores) or len({claim.statement_id for claim in claims}) != len(claims):
+        raise ValueError("Expected one score per distinct statement in a single split")
+    expected = {claim.statement_id: float(score) for claim, score in zip(claims, scores)}
+    if any(not 0 <= score <= 1 for score in expected.values()):
+        raise ValueError("Expected finite scores between zero and one")
+    content = "".join(
+        f'<{statement}> <{TRUTH_VALUE}> "{score}"^^<{XSD.double}> .\n'
+        for statement, score in expected.items()
+    ).encode("utf-8")
+    return expected, content
 
 
-# ============================================================
-# 3. DIRECT FACT CHECKING
-# ============================================================
-
-def check_fact(s, p, o):
-
-    triple = (
-        URIRef(s),
-        URIRef(p),
-        URIRef(o)
-    )
-
-    if triple in kg:
-
-        return 1.0
-
-    return 0.0
-
-
-def generate_predictions(facts):
-
-    return np.asarray([
-        check_fact(s, p, o)
-        for _, s, p, o, label in facts
-    ], dtype=np.float64)
+def write_predictions(path, claims, scores, *, verified_submission=False):
+    path = Path(path).resolve()
+    if path == BASELINE_DIR or BASELINE_DIR in path.parents:
+        raise ValueError("The archived exact-lookup predictions are read-only")
+    if path == SUBMISSION_DIR or SUBMISSION_DIR in path.parents:
+        if not (verified_submission and path.parent == SUBMISSION_DIR and path.name in OUTPUT_NAMES):
+            raise ValueError("Use the default strategy to regenerate the verified files in resultFile/")
+    expected, content = serialize_predictions(claims, scores)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with NamedTemporaryFile(mode="wb", dir=path.parent, suffix=".tmp", delete=False) as file:
+            temporary = Path(file.name)
+            file.write(content)
+        if read_predictions(temporary) != expected:
+            raise ValueError(f"Prediction round-trip failed for {path.name}")
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+    print(f"Saved and validated {len(expected)} predictions in {path}")
 
 
-print("\n[3] Generating predictions...")
-
-train_probs = generate_predictions(
-    train_facts
-)
-
-test_probs = generate_predictions(
-    test_facts
-)
-
-y_train = np.asarray([
-    label
-    for _, s, p, o, label in train_facts
-], dtype=int)
-
-print(
-    "Training exact matches:",
-    int(train_probs.sum())
-)
-
-print(
-    "Testing exact matches:",
-    int(test_probs.sum())
-)
-
-
-# ============================================================
-# 4. EVALUATE TRAINING PERFORMANCE
-# ============================================================
-
-print("\n[4] Evaluating training performance...")
-
-train_predictions = (
-    train_probs >= 0.5
-).astype(int)
-
-auc = roc_auc_score(
-    y_train,
-    train_probs
-)
-
-accuracy = accuracy_score(
-    y_train,
-    train_predictions
-)
-
-precision = precision_score(
-    y_train,
-    train_predictions,
-    zero_division=0
-)
-
-recall = recall_score(
-    y_train,
-    train_predictions,
-    zero_division=0
-)
-
-f1 = f1_score(
-    y_train,
-    train_predictions,
-    zero_division=0
-)
-
-tn, fp, fn, tp = confusion_matrix(
-    y_train,
-    train_predictions,
-    labels=[0, 1]
-).ravel()
-
-print(f"ROC-AUC:   {auc:.4f}")
-print(f"Accuracy:  {accuracy:.4f}")
-print(f"Precision: {precision:.4f}")
-print(f"Recall:    {recall:.4f}")
-print(f"F1-score:  {f1:.4f}")
-
-print("\nConfusion matrix:")
-
-print("True positives:", tp)
-print("True negatives:", tn)
-print("False positives:", fp)
-print("False negatives:", fn)
-
-
-# ============================================================
-# 5. RELATION-SPECIFIC ANALYSIS
-# ============================================================
-
-print("\n[5] Relation-specific performance...")
-
-relations = sorted({
-    p for _, s, p, o, label in train_facts
-})
-
-for relation in relations:
-
-    indices = [
-        i
-        for i, fact in enumerate(train_facts)
-        if fact[2] == relation
+def score_claims(checker, claims, strategy=DEFAULT_STRATEGY):
+    if strategy not in STRATEGIES:
+        raise ValueError(f"Unknown strategy {strategy}")
+    return [
+        checker.predict(*claim.triple, redirects=strategy != "exact").scores[strategy]
+        for claim in claims
     ]
 
-    relation_labels = y_train[indices]
-    relation_probs = train_probs[indices]
 
-    relation_name = relation.rsplit("/", 1)[-1]
-
-    positive_count = int(
-        (relation_labels == 1).sum()
-    )
-
-    negative_count = int(
-        (relation_labels == 0).sum()
-    )
-
-    true_matches = int(
-        (
-            (relation_labels == 1)
-            & (relation_probs == 1)
-        ).sum()
-    )
-
-    false_matches = int(
-        (
-            (relation_labels == 0)
-            & (relation_probs == 1)
-        ).sum()
-    )
-
-    print(f"\n{relation_name}")
-
-    print(
-        f"  True matches: "
-        f"{true_matches}/{positive_count}"
-    )
-
-    print(
-        f"  False matches: "
-        f"{false_matches}/{negative_count}"
-    )
-
-    if len(np.unique(relation_labels)) == 2:
-
-        relation_auc = roc_auc_score(
-            relation_labels,
-            relation_probs
-        )
-
-        print(f"  ROC-AUC: {relation_auc:.4f}")
-
-
-# ============================================================
-# 6. WRITE GERBIL RESULTS
-# ============================================================
-
-def write_results(path, facts, predictions):
-
-    if len(facts) != len(predictions):
-
-        raise ValueError(
-            "Prediction count mismatch."
-        )
-
-    if not np.isfinite(predictions).all():
-
-        raise ValueError(
-            "Non-finite predictions."
-        )
-
-    with open(
-        path,
-        "w",
-        encoding="utf-8"
-    ) as file:
-
-        for fact, score in zip(
-            facts,
-            predictions
-        ):
-
-            stmt = fact[0]
-
-            file.write(
-                f'<{stmt}> '
-                f'<{TRUTH_VALUE}> '
-                f'"{float(score)}"'
-                f'^^<{XSD.double}> .\n'
-            )
-
-    result_graph = Graph()
-
-    result_graph.parse(
-        path,
-        format="nt"
-    )
-
-    expected_iris = {
-        URIRef(fact[0])
-        for fact in facts
+def submission_hashes():
+    splits = json.loads(GERBIL_RESULTS.read_text(encoding="utf-8"))["splits"]
+    return {
+        Path(entry["integrated"]["prediction_file"]).name: entry["integrated"]["local_prediction_sha256"]
+        for entry in splits
     }
 
-    actual_iris = set(
-        result_graph.subjects(
-            predicate=TRUTH_VALUE
-        )
-    )
 
-    assert len(result_graph) == len(facts)
-    assert actual_iris == expected_iris
+def main(default_output=None, default_strategy=DEFAULT_STRATEGY, argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--strategy", choices=STRATEGIES, default=default_strategy)
+    parser.add_argument("--output-dir", type=Path, default=default_output)
+    args = parser.parse_args(argv)
+    if args.output_dir is not None:
+        output = args.output_dir
+    elif args.strategy == DEFAULT_STRATEGY:
+        output = SUBMISSION_DIR
+    else:
+        output = ROOT / "experiments/redirect_evaluation/predictions" / args.strategy
+    output = output.resolve()
+    official = output == SUBMISSION_DIR
+    if SUBMISSION_DIR in output.parents or (official and args.strategy != DEFAULT_STRATEGY):
+        parser.error("resultFile/ is reserved for the verified default strategy")
+    train, test = load_claims(TRAIN_FILE, True), load_claims(TEST_FILE, False)
+    print("Loading enriched reference graph...")
+    checker = FactChecker(Graph().parse(REFERENCE_KG, format="nt"))
+    print(f"Graph triples: {len(checker.graph):,}")
+    training_scores = score_claims(checker, train, args.strategy)
+    testing_scores = score_claims(checker, test, args.strategy)
+    result = evaluate([claim.label for claim in train], training_scores)
+    print(f"Labeled training claims: {len(train):,} | Unlabeled test claims: {len(test):,}")
+    for key in ("accuracy", "precision", "recall", "f1", "roc_auc", "confusion_matrix"):
+        print(f"{key}: {result[key]}")
+    print("Training performance by predicate:")
+    for predicate in sorted({claim.triple[1] for claim in train}):
+        subset = [(claim.label, score) for claim, score in zip(train, training_scores) if claim.triple[1] == predicate]
+        labels, scores = zip(*subset)
+        metrics = evaluate(labels, scores)
+        auc = f"{metrics['roc_auc']:.4f}" if metrics["roc_auc"] is not None else "undefined"
+        print(f"  {predicate}: n={metrics['claims']}, TP={metrics['tp']}, FP={metrics['fp']}, "
+              f"FN={metrics['fn']}, TN={metrics['tn']}, ROC-AUC={auc}")
+    splits = list(zip(OUTPUT_NAMES, (train, test), (training_scores, testing_scores), strict=True))
+    if official:
+        expected = submission_hashes()
+        for name, claims, scores in splits:
+            _, content = serialize_predictions(claims, scores)
+            if sha256(content).hexdigest() != expected.get(name):
+                raise ValueError(f"{name} does not match the recorded GERBIL submission. Use --output-dir for other inputs.")
+    for name, claims, scores in splits:
+        write_predictions(output / name, claims, scores, verified_submission=official)
 
-    for s, p, o in result_graph:
 
-        assert p == TRUTH_VALUE
-        assert o.datatype == XSD.double
-        assert 0.0 <= float(o) <= 1.0
-
-    print(
-        f"Saved and validated: {path} "
-        f"({len(result_graph)} predictions)"
-    )
-
-
-print("\n[6] Writing GERBIL results...")
-
-write_results(
-    TRAIN_RESULT,
-    train_facts,
-    train_probs
-)
-
-write_results(
-    TEST_RESULT,
-    test_facts,
-    test_probs
-)
-
-
-# ============================================================
-# FINAL SUMMARY
-# ============================================================
-
-print("\n" + "=" * 80)
-print("FACT CHECKER V3.1 COMPLETED")
-print("=" * 80)
-
-print(f"Training ROC-AUC: {auc:.4f}")
-print(f"Training accuracy: {accuracy:.4f}")
-
-print("\nPrevious V2 OOF AUC: 0.5653")
-
-print(
-    f"Direct KG training AUC: {auc:.4f}"
-)
-
-print("\nTraining result:", TRAIN_RESULT)
-print("Testing result:", TEST_RESULT)
-
-print("\nNo internet requests were made.")
-print("No embeddings were retrained.")
-print("No machine learning models were trained.")
-
-print("=" * 80)
+if __name__ == "__main__":
+    main()

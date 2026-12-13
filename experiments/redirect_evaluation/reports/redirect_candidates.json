@@ -1,0 +1,618 @@
+[
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_158",
+    "subject": "http://dbpedia.org/resource/Ted_Janssen",
+    "predicate": "http://dbpedia.org/ontology/award",
+    "object": "http://dbpedia.org/resource/International_Union_of_Crystallography",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/Ted_Janssen",
+          "http://dbpedia.org/ontology/award",
+          "http://dbpedia.org/resource/Ewald_Prize"
+        ],
+        "substitution": "object",
+        "subject_steps": [],
+        "object_steps": [
+          {
+            "source": "http://dbpedia.org/resource/Ewald_Prize",
+            "destination": "http://dbpedia.org/resource/International_Union_of_Crystallography",
+            "direction": "reverse",
+            "triple": [
+              "http://dbpedia.org/resource/Ewald_Prize",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/International_Union_of_Crystallography"
+            ]
+          }
+        ],
+        "branching": false
+      }
+    ],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Ewald_Prize",
+      "http://dbpedia.org/resource/Gregori_Aminoff_Prize"
+    ],
+    "previous_one_step_evidence": [
+      {
+        "link": [
+          "http://dbpedia.org/resource/Ewald_Prize",
+          "http://dbpedia.org/ontology/wikiPageRedirects",
+          "http://dbpedia.org/resource/International_Union_of_Crystallography"
+        ],
+        "matched_triple": [
+          "http://dbpedia.org/resource/Ted_Janssen",
+          "http://dbpedia.org/ontology/award",
+          "http://dbpedia.org/resource/Ewald_Prize"
+        ],
+        "substituted": "object"
+      }
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_162",
+    "subject": "http://dbpedia.org/resource/Frank_Wilczek",
+    "predicate": "http://dbpedia.org/ontology/award",
+    "object": "http://dbpedia.org/resource/Dirac_Medal",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/Frank_Wilczek",
+          "http://dbpedia.org/ontology/award",
+          "http://dbpedia.org/resource/Dirac_Medal_(ICTP)"
+        ],
+        "substitution": "object",
+        "subject_steps": [],
+        "object_steps": [
+          {
+            "source": "http://dbpedia.org/resource/Dirac_Medal_(ICTP)",
+            "destination": "http://dbpedia.org/resource/Dirac_Medal",
+            "direction": "reverse",
+            "triple": [
+              "http://dbpedia.org/resource/Dirac_Medal_(ICTP)",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/Dirac_Medal"
+            ]
+          }
+        ],
+        "branching": false
+      }
+    ],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Dirac_Medal_(ICTP)",
+      "http://dbpedia.org/resource/King_Faisal_Prize",
+      "http://dbpedia.org/resource/Lilienfeld_Prize",
+      "http://dbpedia.org/resource/Lorentz_Medal",
+      "http://dbpedia.org/resource/MacArthur_Fellows_Program",
+      "http://dbpedia.org/resource/Nobel_Prize_in_Physics",
+      "http://dbpedia.org/resource/Sakurai_Prize",
+      "http://dbpedia.org/resource/Templeton_Prize"
+    ],
+    "previous_one_step_evidence": [
+      {
+        "link": [
+          "http://dbpedia.org/resource/Dirac_Medal_(ICTP)",
+          "http://dbpedia.org/ontology/wikiPageRedirects",
+          "http://dbpedia.org/resource/Dirac_Medal"
+        ],
+        "matched_triple": [
+          "http://dbpedia.org/resource/Frank_Wilczek",
+          "http://dbpedia.org/ontology/award",
+          "http://dbpedia.org/resource/Dirac_Medal_(ICTP)"
+        ],
+        "substituted": "object"
+      }
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_211",
+    "subject": "http://dbpedia.org/resource/Northern_University_of_Business_and_Technology_Khulna",
+    "predicate": "http://dbpedia.org/ontology/affiliation",
+    "object": "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/Northern_University_of_Business_and_Technology_Khulna",
+          "http://dbpedia.org/ontology/affiliation",
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+        ],
+        "substitution": "object",
+        "subject_steps": [],
+        "object_steps": [
+          {
+            "source": "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+            "destination": "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh",
+            "direction": "forward",
+            "triple": [
+              "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+            ]
+          }
+        ],
+        "branching": false
+      },
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/Northern_University_of_Business_and_Technology_Khulna",
+          "http://dbpedia.org/ontology/affiliation",
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+        ],
+        "substitution": "object",
+        "subject_steps": [],
+        "object_steps": [
+          {
+            "source": "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh",
+            "destination": "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+            "direction": "reverse",
+            "triple": [
+              "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)"
+            ]
+          }
+        ],
+        "branching": false
+      }
+    ],
+    "cycle": true,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+    ],
+    "previous_one_step_evidence": [
+      {
+        "link": [
+          "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+          "http://dbpedia.org/ontology/wikiPageRedirects",
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+        ],
+        "matched_triple": [
+          "http://dbpedia.org/resource/Northern_University_of_Business_and_Technology_Khulna",
+          "http://dbpedia.org/ontology/affiliation",
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+        ],
+        "substituted": "object"
+      },
+      {
+        "link": [
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh",
+          "http://dbpedia.org/ontology/wikiPageRedirects",
+          "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)"
+        ],
+        "matched_triple": [
+          "http://dbpedia.org/resource/Northern_University_of_Business_and_Technology_Khulna",
+          "http://dbpedia.org/ontology/affiliation",
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+        ],
+        "substituted": "object"
+      }
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_222",
+    "subject": "http://dbpedia.org/resource/St._Paul's_University_College",
+    "predicate": "http://dbpedia.org/ontology/affiliation",
+    "object": "http://dbpedia.org/resource/University_of_Waterloo",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 1,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 1,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/United_College,_Waterloo",
+          "http://dbpedia.org/ontology/affiliation",
+          "http://dbpedia.org/resource/University_of_Waterloo"
+        ],
+        "substitution": "subject",
+        "subject_steps": [
+          {
+            "source": "http://dbpedia.org/resource/St._Paul's_University_College",
+            "destination": "http://dbpedia.org/resource/United_College,_Waterloo",
+            "direction": "forward",
+            "triple": [
+              "http://dbpedia.org/resource/St._Paul's_University_College",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/United_College,_Waterloo"
+            ]
+          }
+        ],
+        "object_steps": [],
+        "branching": false
+      }
+    ],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [],
+    "previous_one_step_evidence": [
+      {
+        "link": [
+          "http://dbpedia.org/resource/St._Paul's_University_College",
+          "http://dbpedia.org/ontology/wikiPageRedirects",
+          "http://dbpedia.org/resource/United_College,_Waterloo"
+        ],
+        "matched_triple": [
+          "http://dbpedia.org/resource/United_College,_Waterloo",
+          "http://dbpedia.org/ontology/affiliation",
+          "http://dbpedia.org/resource/University_of_Waterloo"
+        ],
+        "substituted": "subject"
+      }
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_235",
+    "subject": "http://dbpedia.org/resource/University_of_Science_and_Technology_Chittagong",
+    "predicate": "http://dbpedia.org/ontology/affiliation",
+    "object": "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/University_of_Science_and_Technology_Chittagong",
+          "http://dbpedia.org/ontology/affiliation",
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+        ],
+        "substitution": "object",
+        "subject_steps": [],
+        "object_steps": [
+          {
+            "source": "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+            "destination": "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh",
+            "direction": "forward",
+            "triple": [
+              "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+            ]
+          }
+        ],
+        "branching": false
+      },
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/University_of_Science_and_Technology_Chittagong",
+          "http://dbpedia.org/ontology/affiliation",
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+        ],
+        "substitution": "object",
+        "subject_steps": [],
+        "object_steps": [
+          {
+            "source": "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh",
+            "destination": "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+            "direction": "reverse",
+            "triple": [
+              "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)"
+            ]
+          }
+        ],
+        "branching": false
+      }
+    ],
+    "cycle": true,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+    ],
+    "previous_one_step_evidence": [
+      {
+        "link": [
+          "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+          "http://dbpedia.org/ontology/wikiPageRedirects",
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+        ],
+        "matched_triple": [
+          "http://dbpedia.org/resource/University_of_Science_and_Technology_Chittagong",
+          "http://dbpedia.org/ontology/affiliation",
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+        ],
+        "substituted": "object"
+      },
+      {
+        "link": [
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh",
+          "http://dbpedia.org/ontology/wikiPageRedirects",
+          "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)"
+        ],
+        "matched_triple": [
+          "http://dbpedia.org/resource/University_of_Science_and_Technology_Chittagong",
+          "http://dbpedia.org/ontology/affiliation",
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+        ],
+        "substituted": "object"
+      }
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_29",
+    "subject": "http://dbpedia.org/resource/Thomas_Ollendick",
+    "predicate": "http://dbpedia.org/ontology/academicDiscipline",
+    "object": "http://dbpedia.org/resource/Developmental_psychology",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/Thomas_Ollendick",
+          "http://dbpedia.org/ontology/academicDiscipline",
+          "http://dbpedia.org/resource/Child_psychology"
+        ],
+        "substitution": "object",
+        "subject_steps": [],
+        "object_steps": [
+          {
+            "source": "http://dbpedia.org/resource/Child_psychology",
+            "destination": "http://dbpedia.org/resource/Developmental_psychology",
+            "direction": "reverse",
+            "triple": [
+              "http://dbpedia.org/resource/Child_psychology",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/Developmental_psychology"
+            ]
+          }
+        ],
+        "branching": false
+      }
+    ],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Child_psychology"
+    ],
+    "previous_one_step_evidence": [
+      {
+        "link": [
+          "http://dbpedia.org/resource/Child_psychology",
+          "http://dbpedia.org/ontology/wikiPageRedirects",
+          "http://dbpedia.org/resource/Developmental_psychology"
+        ],
+        "matched_triple": [
+          "http://dbpedia.org/resource/Thomas_Ollendick",
+          "http://dbpedia.org/ontology/academicDiscipline",
+          "http://dbpedia.org/resource/Child_psychology"
+        ],
+        "substituted": "object"
+      }
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_493",
+    "subject": "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier_(film)",
+    "predicate": "http://dbpedia.org/ontology/productionCompany",
+    "object": "http://dbpedia.org/resource/Walt_Disney_Pictures",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+          "http://dbpedia.org/ontology/productionCompany",
+          "http://dbpedia.org/resource/Walt_Disney_Pictures"
+        ],
+        "substitution": "subject",
+        "subject_steps": [
+          {
+            "source": "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+            "destination": "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier_(film)",
+            "direction": "reverse",
+            "triple": [
+              "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier_(film)"
+            ]
+          }
+        ],
+        "object_steps": [],
+        "branching": false
+      }
+    ],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [],
+    "previous_one_step_evidence": [
+      {
+        "link": [
+          "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+          "http://dbpedia.org/ontology/wikiPageRedirects",
+          "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier_(film)"
+        ],
+        "matched_triple": [
+          "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+          "http://dbpedia.org/ontology/productionCompany",
+          "http://dbpedia.org/resource/Walt_Disney_Pictures"
+        ],
+        "substituted": "subject"
+      }
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_563",
+    "subject": "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier_(film)",
+    "predicate": "http://dbpedia.org/ontology/director",
+    "object": "http://dbpedia.org/resource/Norman_Foster_(director)",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+          "http://dbpedia.org/ontology/director",
+          "http://dbpedia.org/resource/Norman_Foster_(director)"
+        ],
+        "substitution": "subject",
+        "subject_steps": [
+          {
+            "source": "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+            "destination": "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier_(film)",
+            "direction": "reverse",
+            "triple": [
+              "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier_(film)"
+            ]
+          }
+        ],
+        "object_steps": [],
+        "branching": false
+      }
+    ],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [],
+    "previous_one_step_evidence": [
+      {
+        "link": [
+          "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+          "http://dbpedia.org/ontology/wikiPageRedirects",
+          "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier_(film)"
+        ],
+        "matched_triple": [
+          "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+          "http://dbpedia.org/ontology/director",
+          "http://dbpedia.org/resource/Norman_Foster_(director)"
+        ],
+        "substituted": "subject"
+      }
+    ]
+  }
+]

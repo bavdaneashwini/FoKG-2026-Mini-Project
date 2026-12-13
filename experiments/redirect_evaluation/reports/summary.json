@@ -1,0 +1,3392 @@
+{
+  "approaches": {
+    "exact": {
+      "name": "V3 exact lookup",
+      "scope": "Labeled benchmark, exploratory"
+    },
+    "forward": {
+      "name": "Single forward redirect",
+      "scope": "Labeled benchmark, exploratory"
+    },
+    "either": {
+      "name": "Single redirect in either direction",
+      "scope": "Labeled benchmark, exploratory"
+    },
+    "bounded": {
+      "name": "Bounded redirects on either endpoint",
+      "scope": "Labeled benchmark, exploratory"
+    },
+    "two_hop": {
+      "name": "Historical two-hop rules",
+      "scope": "Five-fold held-out predictions"
+    }
+  },
+  "dataset": {
+    "labeled": 765,
+    "unlabeled": 327,
+    "triples": 2351211,
+    "predicates": 11,
+    "redirect_sources": 6300
+  },
+  "source_sha256": {
+    "reference-kg-v3.nt": "52845dba59fa5cceff902970234c67515fdc233ed5b58ccd32dd7f5fc4a9dcfa",
+    "train-data-26.txt": "f41042a2362974720f0620cf10c25e2829e5958880b4bcff071968a4646ddcfc",
+    "test-data-26.txt": "d9ab1bc97a8b58dc9e945ee23e7daba34fecb2117fcca1cc6f4aecad5fd0c677"
+  },
+  "original_outputs": {
+    "result_train.ttl": {
+      "bytes_sha256": "82413b689b1de22318b152eb31ef55031729e5c3998e6087ea09196bfd24ece7",
+      "verified_predictions": 765
+    },
+    "result.ttl": {
+      "bytes_sha256": "0989bedbc84e38308bfd92980b6523bc37561ca090563dd550bdfc9e68735f37",
+      "verified_predictions": 327
+    }
+  },
+  "overall": {
+    "exact": {
+      "claims": 765,
+      "positives": 380,
+      "negatives": 385,
+      "accuracy": 0.9267973856209151,
+      "precision": 0.990909090909091,
+      "recall": 0.8605263157894737,
+      "f1": 0.9211267605633803,
+      "roc_auc": 0.9263670539986331,
+      "tn": 382,
+      "fp": 3,
+      "fn": 53,
+      "tp": 327,
+      "confusion_matrix": [
+        [
+          382,
+          3
+        ],
+        [
+          53,
+          327
+        ]
+      ],
+      "roc": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.007792207792207792,
+          0.8605263157894737
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "recovered": 0,
+      "introduced_errors": 0
+    },
+    "forward": {
+      "claims": 765,
+      "positives": 380,
+      "negatives": 385,
+      "accuracy": 0.9281045751633987,
+      "precision": 0.9909365558912386,
+      "recall": 0.8631578947368421,
+      "f1": 0.9226441631504922,
+      "roc_auc": 0.9276828434723171,
+      "tn": 382,
+      "fp": 3,
+      "fn": 52,
+      "tp": 328,
+      "confusion_matrix": [
+        [
+          382,
+          3
+        ],
+        [
+          52,
+          328
+        ]
+      ],
+      "roc": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.007792207792207792,
+          0.8631578947368421
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "recovered": 1,
+      "introduced_errors": 0
+    },
+    "either": {
+      "claims": 765,
+      "positives": 380,
+      "negatives": 385,
+      "accuracy": 0.9372549019607843,
+      "precision": 0.9911242603550295,
+      "recall": 0.881578947368421,
+      "f1": 0.9331476323119777,
+      "roc_auc": 0.9368933697881066,
+      "tn": 382,
+      "fp": 3,
+      "fn": 45,
+      "tp": 335,
+      "confusion_matrix": [
+        [
+          382,
+          3
+        ],
+        [
+          45,
+          335
+        ]
+      ],
+      "roc": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.007792207792207792,
+          0.881578947368421
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "recovered": 8,
+      "introduced_errors": 0
+    },
+    "bounded": {
+      "claims": 765,
+      "positives": 380,
+      "negatives": 385,
+      "accuracy": 0.9372549019607843,
+      "precision": 0.9911242603550295,
+      "recall": 0.881578947368421,
+      "f1": 0.9331476323119777,
+      "roc_auc": 0.9368933697881066,
+      "tn": 382,
+      "fp": 3,
+      "fn": 45,
+      "tp": 335,
+      "confusion_matrix": [
+        [
+          382,
+          3
+        ],
+        [
+          45,
+          335
+        ]
+      ],
+      "roc": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.007792207792207792,
+          0.881578947368421
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "recovered": 8,
+      "introduced_errors": 0
+    },
+    "two_hop": {
+      "claims": 765,
+      "positives": 380,
+      "negatives": 385,
+      "accuracy": 0.9254901960784314,
+      "precision": 0.9879154078549849,
+      "recall": 0.8605263157894737,
+      "f1": 0.919831223628692,
+      "roc_auc": 0.9261859193438141,
+      "tn": 381,
+      "fp": 4,
+      "fn": 53,
+      "tp": 327,
+      "confusion_matrix": [
+        [
+          381,
+          4
+        ],
+        [
+          53,
+          327
+        ]
+      ],
+      "roc": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.007792207792207792,
+          0.8605263157894737
+        ],
+        [
+          0.01038961038961039,
+          0.8605263157894737
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "recovered": 0,
+      "introduced_errors": 1
+    }
+  },
+  "by_predicate": {
+    "http://dbpedia.org/ontology/academicDiscipline": {
+      "exact": {
+        "claims": 69,
+        "positives": 34,
+        "negatives": 35,
+        "accuracy": 0.9565217391304348,
+        "precision": 1.0,
+        "recall": 0.9117647058823529,
+        "f1": 0.9538461538461539,
+        "roc_auc": 0.9558823529411764,
+        "tn": 35,
+        "fp": 0,
+        "fn": 3,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            3,
+            31
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9117647058823529
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "forward": {
+        "claims": 69,
+        "positives": 34,
+        "negatives": 35,
+        "accuracy": 0.9565217391304348,
+        "precision": 1.0,
+        "recall": 0.9117647058823529,
+        "f1": 0.9538461538461539,
+        "roc_auc": 0.9558823529411764,
+        "tn": 35,
+        "fp": 0,
+        "fn": 3,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            3,
+            31
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9117647058823529
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "either": {
+        "claims": 69,
+        "positives": 34,
+        "negatives": 35,
+        "accuracy": 0.9710144927536232,
+        "precision": 1.0,
+        "recall": 0.9411764705882353,
+        "f1": 0.9696969696969697,
+        "roc_auc": 0.9705882352941176,
+        "tn": 35,
+        "fp": 0,
+        "fn": 2,
+        "tp": 32,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            2,
+            32
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9411764705882353
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 1,
+        "introduced_errors": 0
+      },
+      "bounded": {
+        "claims": 69,
+        "positives": 34,
+        "negatives": 35,
+        "accuracy": 0.9710144927536232,
+        "precision": 1.0,
+        "recall": 0.9411764705882353,
+        "f1": 0.9696969696969697,
+        "roc_auc": 0.9705882352941176,
+        "tn": 35,
+        "fp": 0,
+        "fn": 2,
+        "tp": 32,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            2,
+            32
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9411764705882353
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 1,
+        "introduced_errors": 0
+      },
+      "two_hop": {
+        "claims": 69,
+        "positives": 34,
+        "negatives": 35,
+        "accuracy": 0.9565217391304348,
+        "precision": 1.0,
+        "recall": 0.9117647058823529,
+        "f1": 0.9538461538461539,
+        "roc_auc": 0.9558823529411764,
+        "tn": 35,
+        "fp": 0,
+        "fn": 3,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            3,
+            31
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9117647058823529
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      }
+    },
+    "http://dbpedia.org/ontology/affiliation": {
+      "exact": {
+        "claims": 69,
+        "positives": 34,
+        "negatives": 35,
+        "accuracy": 0.8260869565217391,
+        "precision": 1.0,
+        "recall": 0.6470588235294118,
+        "f1": 0.7857142857142857,
+        "roc_auc": 0.8235294117647058,
+        "tn": 35,
+        "fp": 0,
+        "fn": 12,
+        "tp": 22,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            12,
+            22
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.6470588235294118
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "forward": {
+        "claims": 69,
+        "positives": 34,
+        "negatives": 35,
+        "accuracy": 0.8405797101449275,
+        "precision": 1.0,
+        "recall": 0.6764705882352942,
+        "f1": 0.8070175438596491,
+        "roc_auc": 0.8382352941176471,
+        "tn": 35,
+        "fp": 0,
+        "fn": 11,
+        "tp": 23,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            11,
+            23
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.6764705882352942
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 1,
+        "introduced_errors": 0
+      },
+      "either": {
+        "claims": 69,
+        "positives": 34,
+        "negatives": 35,
+        "accuracy": 0.8695652173913043,
+        "precision": 1.0,
+        "recall": 0.7352941176470589,
+        "f1": 0.847457627118644,
+        "roc_auc": 0.8676470588235294,
+        "tn": 35,
+        "fp": 0,
+        "fn": 9,
+        "tp": 25,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            9,
+            25
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.7352941176470589
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 3,
+        "introduced_errors": 0
+      },
+      "bounded": {
+        "claims": 69,
+        "positives": 34,
+        "negatives": 35,
+        "accuracy": 0.8695652173913043,
+        "precision": 1.0,
+        "recall": 0.7352941176470589,
+        "f1": 0.847457627118644,
+        "roc_auc": 0.8676470588235294,
+        "tn": 35,
+        "fp": 0,
+        "fn": 9,
+        "tp": 25,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            9,
+            25
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.7352941176470589
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 3,
+        "introduced_errors": 0
+      },
+      "two_hop": {
+        "claims": 69,
+        "positives": 34,
+        "negatives": 35,
+        "accuracy": 0.8260869565217391,
+        "precision": 1.0,
+        "recall": 0.6470588235294118,
+        "f1": 0.7857142857142857,
+        "roc_auc": 0.8235294117647058,
+        "tn": 35,
+        "fp": 0,
+        "fn": 12,
+        "tp": 22,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            12,
+            22
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.6470588235294118
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      }
+    },
+    "http://dbpedia.org/ontology/award": {
+      "exact": {
+        "claims": 69,
+        "positives": 34,
+        "negatives": 35,
+        "accuracy": 0.8840579710144928,
+        "precision": 0.90625,
+        "recall": 0.8529411764705882,
+        "f1": 0.8787878787878788,
+        "roc_auc": 0.8836134453781512,
+        "tn": 32,
+        "fp": 3,
+        "fn": 5,
+        "tp": 29,
+        "confusion_matrix": [
+          [
+            32,
+            3
+          ],
+          [
+            5,
+            29
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.08571428571428572,
+            0.8529411764705882
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "forward": {
+        "claims": 69,
+        "positives": 34,
+        "negatives": 35,
+        "accuracy": 0.8840579710144928,
+        "precision": 0.90625,
+        "recall": 0.8529411764705882,
+        "f1": 0.8787878787878788,
+        "roc_auc": 0.8836134453781512,
+        "tn": 32,
+        "fp": 3,
+        "fn": 5,
+        "tp": 29,
+        "confusion_matrix": [
+          [
+            32,
+            3
+          ],
+          [
+            5,
+            29
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.08571428571428572,
+            0.8529411764705882
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "either": {
+        "claims": 69,
+        "positives": 34,
+        "negatives": 35,
+        "accuracy": 0.9130434782608695,
+        "precision": 0.9117647058823529,
+        "recall": 0.9117647058823529,
+        "f1": 0.9117647058823529,
+        "roc_auc": 0.9130252100840335,
+        "tn": 32,
+        "fp": 3,
+        "fn": 3,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            32,
+            3
+          ],
+          [
+            3,
+            31
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.08571428571428572,
+            0.9117647058823529
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 2,
+        "introduced_errors": 0
+      },
+      "bounded": {
+        "claims": 69,
+        "positives": 34,
+        "negatives": 35,
+        "accuracy": 0.9130434782608695,
+        "precision": 0.9117647058823529,
+        "recall": 0.9117647058823529,
+        "f1": 0.9117647058823529,
+        "roc_auc": 0.9130252100840335,
+        "tn": 32,
+        "fp": 3,
+        "fn": 3,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            32,
+            3
+          ],
+          [
+            3,
+            31
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.08571428571428572,
+            0.9117647058823529
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 2,
+        "introduced_errors": 0
+      },
+      "two_hop": {
+        "claims": 69,
+        "positives": 34,
+        "negatives": 35,
+        "accuracy": 0.8840579710144928,
+        "precision": 0.90625,
+        "recall": 0.8529411764705882,
+        "f1": 0.8787878787878788,
+        "roc_auc": 0.8836134453781512,
+        "tn": 32,
+        "fp": 3,
+        "fn": 5,
+        "tp": 29,
+        "confusion_matrix": [
+          [
+            32,
+            3
+          ],
+          [
+            5,
+            29
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.08571428571428572,
+            0.8529411764705882
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      }
+    },
+    "http://dbpedia.org/ontology/birthPlace": {
+      "exact": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9428571428571428,
+        "precision": 1.0,
+        "recall": 0.8857142857142857,
+        "f1": 0.9393939393939394,
+        "roc_auc": 0.9428571428571428,
+        "tn": 35,
+        "fp": 0,
+        "fn": 4,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            4,
+            31
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8857142857142857
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "forward": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9428571428571428,
+        "precision": 1.0,
+        "recall": 0.8857142857142857,
+        "f1": 0.9393939393939394,
+        "roc_auc": 0.9428571428571428,
+        "tn": 35,
+        "fp": 0,
+        "fn": 4,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            4,
+            31
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8857142857142857
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "either": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9428571428571428,
+        "precision": 1.0,
+        "recall": 0.8857142857142857,
+        "f1": 0.9393939393939394,
+        "roc_auc": 0.9428571428571428,
+        "tn": 35,
+        "fp": 0,
+        "fn": 4,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            4,
+            31
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8857142857142857
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "bounded": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9428571428571428,
+        "precision": 1.0,
+        "recall": 0.8857142857142857,
+        "f1": 0.9393939393939394,
+        "roc_auc": 0.9428571428571428,
+        "tn": 35,
+        "fp": 0,
+        "fn": 4,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            4,
+            31
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8857142857142857
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "two_hop": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9428571428571428,
+        "precision": 1.0,
+        "recall": 0.8857142857142857,
+        "f1": 0.9393939393939394,
+        "roc_auc": 0.9428571428571428,
+        "tn": 35,
+        "fp": 0,
+        "fn": 4,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            4,
+            31
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8857142857142857
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      }
+    },
+    "http://dbpedia.org/ontology/chancellor": {
+      "exact": {
+        "claims": 68,
+        "positives": 33,
+        "negatives": 35,
+        "accuracy": 0.8382352941176471,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "roc_auc": 0.8333333333333333,
+        "tn": 35,
+        "fp": 0,
+        "fn": 11,
+        "tp": 22,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            11,
+            22
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.6666666666666666
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "forward": {
+        "claims": 68,
+        "positives": 33,
+        "negatives": 35,
+        "accuracy": 0.8382352941176471,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "roc_auc": 0.8333333333333333,
+        "tn": 35,
+        "fp": 0,
+        "fn": 11,
+        "tp": 22,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            11,
+            22
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.6666666666666666
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "either": {
+        "claims": 68,
+        "positives": 33,
+        "negatives": 35,
+        "accuracy": 0.8382352941176471,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "roc_auc": 0.8333333333333333,
+        "tn": 35,
+        "fp": 0,
+        "fn": 11,
+        "tp": 22,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            11,
+            22
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.6666666666666666
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "bounded": {
+        "claims": 68,
+        "positives": 33,
+        "negatives": 35,
+        "accuracy": 0.8382352941176471,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "roc_auc": 0.8333333333333333,
+        "tn": 35,
+        "fp": 0,
+        "fn": 11,
+        "tp": 22,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            11,
+            22
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.6666666666666666
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "two_hop": {
+        "claims": 68,
+        "positives": 33,
+        "negatives": 35,
+        "accuracy": 0.8382352941176471,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "roc_auc": 0.8333333333333333,
+        "tn": 35,
+        "fp": 0,
+        "fn": 11,
+        "tp": 22,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            11,
+            22
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.6666666666666666
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      }
+    },
+    "http://dbpedia.org/ontology/city": {
+      "exact": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888,
+        "roc_auc": 0.9,
+        "tn": 35,
+        "fp": 0,
+        "fn": 7,
+        "tp": 28,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            7,
+            28
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "forward": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888,
+        "roc_auc": 0.9,
+        "tn": 35,
+        "fp": 0,
+        "fn": 7,
+        "tp": 28,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            7,
+            28
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "either": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888,
+        "roc_auc": 0.9,
+        "tn": 35,
+        "fp": 0,
+        "fn": 7,
+        "tp": 28,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            7,
+            28
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "bounded": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888,
+        "roc_auc": 0.9,
+        "tn": 35,
+        "fp": 0,
+        "fn": 7,
+        "tp": 28,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            7,
+            28
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "two_hop": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.8857142857142857,
+        "precision": 0.9655172413793104,
+        "recall": 0.8,
+        "f1": 0.875,
+        "roc_auc": 0.8971428571428572,
+        "tn": 34,
+        "fp": 1,
+        "fn": 7,
+        "tp": 28,
+        "confusion_matrix": [
+          [
+            34,
+            1
+          ],
+          [
+            7,
+            28
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8
+          ],
+          [
+            0.02857142857142857,
+            0.8
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 1
+      }
+    },
+    "http://dbpedia.org/ontology/deathPlace": {
+      "exact": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9571428571428572,
+        "precision": 1.0,
+        "recall": 0.9142857142857143,
+        "f1": 0.9552238805970149,
+        "roc_auc": 0.9571428571428571,
+        "tn": 35,
+        "fp": 0,
+        "fn": 3,
+        "tp": 32,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            3,
+            32
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9142857142857143
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "forward": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9571428571428572,
+        "precision": 1.0,
+        "recall": 0.9142857142857143,
+        "f1": 0.9552238805970149,
+        "roc_auc": 0.9571428571428571,
+        "tn": 35,
+        "fp": 0,
+        "fn": 3,
+        "tp": 32,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            3,
+            32
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9142857142857143
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "either": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9571428571428572,
+        "precision": 1.0,
+        "recall": 0.9142857142857143,
+        "f1": 0.9552238805970149,
+        "roc_auc": 0.9571428571428571,
+        "tn": 35,
+        "fp": 0,
+        "fn": 3,
+        "tp": 32,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            3,
+            32
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9142857142857143
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "bounded": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9571428571428572,
+        "precision": 1.0,
+        "recall": 0.9142857142857143,
+        "f1": 0.9552238805970149,
+        "roc_auc": 0.9571428571428571,
+        "tn": 35,
+        "fp": 0,
+        "fn": 3,
+        "tp": 32,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            3,
+            32
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9142857142857143
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "two_hop": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9571428571428572,
+        "precision": 1.0,
+        "recall": 0.9142857142857143,
+        "f1": 0.9552238805970149,
+        "roc_auc": 0.9571428571428571,
+        "tn": 35,
+        "fp": 0,
+        "fn": 3,
+        "tp": 32,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            3,
+            32
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9142857142857143
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      }
+    },
+    "http://dbpedia.org/ontology/director": {
+      "exact": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9714285714285714
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "forward": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9714285714285714
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "either": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 35,
+        "fp": 0,
+        "fn": 0,
+        "tp": 35,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            0,
+            35
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 1,
+        "introduced_errors": 0
+      },
+      "bounded": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 35,
+        "fp": 0,
+        "fn": 0,
+        "tp": 35,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            0,
+            35
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 1,
+        "introduced_errors": 0
+      },
+      "two_hop": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9714285714285714
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      }
+    },
+    "http://dbpedia.org/ontology/producer": {
+      "exact": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9714285714285714
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "forward": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9714285714285714
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "either": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9714285714285714
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "bounded": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9714285714285714
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "two_hop": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9714285714285714
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      }
+    },
+    "http://dbpedia.org/ontology/productionCompany": {
+      "exact": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9285714285714286,
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "f1": 0.9230769230769231,
+        "roc_auc": 0.9285714285714286,
+        "tn": 35,
+        "fp": 0,
+        "fn": 5,
+        "tp": 30,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            5,
+            30
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8571428571428571
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "forward": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9285714285714286,
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "f1": 0.9230769230769231,
+        "roc_auc": 0.9285714285714286,
+        "tn": 35,
+        "fp": 0,
+        "fn": 5,
+        "tp": 30,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            5,
+            30
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8571428571428571
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "either": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9428571428571428,
+        "precision": 1.0,
+        "recall": 0.8857142857142857,
+        "f1": 0.9393939393939394,
+        "roc_auc": 0.9428571428571428,
+        "tn": 35,
+        "fp": 0,
+        "fn": 4,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            4,
+            31
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8857142857142857
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 1,
+        "introduced_errors": 0
+      },
+      "bounded": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9428571428571428,
+        "precision": 1.0,
+        "recall": 0.8857142857142857,
+        "f1": 0.9393939393939394,
+        "roc_auc": 0.9428571428571428,
+        "tn": 35,
+        "fp": 0,
+        "fn": 4,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            4,
+            31
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8857142857142857
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 1,
+        "introduced_errors": 0
+      },
+      "two_hop": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9285714285714286,
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "f1": 0.9230769230769231,
+        "roc_auc": 0.9285714285714286,
+        "tn": 35,
+        "fp": 0,
+        "fn": 5,
+        "tp": 30,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            5,
+            30
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8571428571428571
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      }
+    },
+    "http://dbpedia.org/ontology/starring": {
+      "exact": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9714285714285714
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "forward": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9714285714285714
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "either": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9714285714285714
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "bounded": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9714285714285714
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      },
+      "two_hop": {
+        "claims": 70,
+        "positives": 35,
+        "negatives": 35,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ],
+        "roc": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9714285714285714
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "recovered": 0,
+        "introduced_errors": 0
+      }
+    }
+  },
+  "test_changes": {
+    "exact": {
+      "claims": 327,
+      "changed": 0,
+      "new_positive": 0
+    },
+    "forward": {
+      "claims": 327,
+      "changed": 3,
+      "new_positive": 3
+    },
+    "either": {
+      "claims": 327,
+      "changed": 6,
+      "new_positive": 6
+    },
+    "bounded": {
+      "claims": 327,
+      "changed": 6,
+      "new_positive": 6
+    }
+  },
+  "previous_redirect_candidates": 8,
+  "entity_group_diagnostics": {
+    "components": 218,
+    "folds": [
+      {
+        "fold": 1,
+        "reference_claims": 613,
+        "evaluated_claims": 152,
+        "entity_overlap": 0,
+        "metrics": {
+          "exact": {
+            "claims": 152,
+            "positives": 76,
+            "negatives": 76,
+            "accuracy": 0.9078947368421053,
+            "precision": 1.0,
+            "recall": 0.8157894736842105,
+            "f1": 0.8985507246376812,
+            "roc_auc": 0.9078947368421053,
+            "tn": 76,
+            "fp": 0,
+            "fn": 14,
+            "tp": 62,
+            "confusion_matrix": [
+              [
+                76,
+                0
+              ],
+              [
+                14,
+                62
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.8157894736842105
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 0,
+            "introduced_errors": 0
+          },
+          "forward": {
+            "claims": 152,
+            "positives": 76,
+            "negatives": 76,
+            "accuracy": 0.9144736842105263,
+            "precision": 1.0,
+            "recall": 0.8289473684210527,
+            "f1": 0.9064748201438849,
+            "roc_auc": 0.9144736842105263,
+            "tn": 76,
+            "fp": 0,
+            "fn": 13,
+            "tp": 63,
+            "confusion_matrix": [
+              [
+                76,
+                0
+              ],
+              [
+                13,
+                63
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.8289473684210527
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 1,
+            "introduced_errors": 0
+          },
+          "either": {
+            "claims": 152,
+            "positives": 76,
+            "negatives": 76,
+            "accuracy": 0.9210526315789473,
+            "precision": 1.0,
+            "recall": 0.8421052631578947,
+            "f1": 0.9142857142857143,
+            "roc_auc": 0.9210526315789473,
+            "tn": 76,
+            "fp": 0,
+            "fn": 12,
+            "tp": 64,
+            "confusion_matrix": [
+              [
+                76,
+                0
+              ],
+              [
+                12,
+                64
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.8421052631578947
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 2,
+            "introduced_errors": 0
+          },
+          "bounded": {
+            "claims": 152,
+            "positives": 76,
+            "negatives": 76,
+            "accuracy": 0.9210526315789473,
+            "precision": 1.0,
+            "recall": 0.8421052631578947,
+            "f1": 0.9142857142857143,
+            "roc_auc": 0.9210526315789473,
+            "tn": 76,
+            "fp": 0,
+            "fn": 12,
+            "tp": 64,
+            "confusion_matrix": [
+              [
+                76,
+                0
+              ],
+              [
+                12,
+                64
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.8421052631578947
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 2,
+            "introduced_errors": 0
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "reference_claims": 610,
+        "evaluated_claims": 155,
+        "entity_overlap": 0,
+        "metrics": {
+          "exact": {
+            "claims": 155,
+            "positives": 77,
+            "negatives": 78,
+            "accuracy": 0.9032258064516129,
+            "precision": 0.9558823529411765,
+            "recall": 0.8441558441558441,
+            "f1": 0.896551724137931,
+            "roc_auc": 0.9028471528471529,
+            "tn": 75,
+            "fp": 3,
+            "fn": 12,
+            "tp": 65,
+            "confusion_matrix": [
+              [
+                75,
+                3
+              ],
+              [
+                12,
+                65
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.038461538461538464,
+                0.8441558441558441
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 0,
+            "introduced_errors": 0
+          },
+          "forward": {
+            "claims": 155,
+            "positives": 77,
+            "negatives": 78,
+            "accuracy": 0.9032258064516129,
+            "precision": 0.9558823529411765,
+            "recall": 0.8441558441558441,
+            "f1": 0.896551724137931,
+            "roc_auc": 0.9028471528471529,
+            "tn": 75,
+            "fp": 3,
+            "fn": 12,
+            "tp": 65,
+            "confusion_matrix": [
+              [
+                75,
+                3
+              ],
+              [
+                12,
+                65
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.038461538461538464,
+                0.8441558441558441
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 0,
+            "introduced_errors": 0
+          },
+          "either": {
+            "claims": 155,
+            "positives": 77,
+            "negatives": 78,
+            "accuracy": 0.9225806451612903,
+            "precision": 0.9577464788732394,
+            "recall": 0.8831168831168831,
+            "f1": 0.918918918918919,
+            "roc_auc": 0.9223276723276722,
+            "tn": 75,
+            "fp": 3,
+            "fn": 9,
+            "tp": 68,
+            "confusion_matrix": [
+              [
+                75,
+                3
+              ],
+              [
+                9,
+                68
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.038461538461538464,
+                0.8831168831168831
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 3,
+            "introduced_errors": 0
+          },
+          "bounded": {
+            "claims": 155,
+            "positives": 77,
+            "negatives": 78,
+            "accuracy": 0.9225806451612903,
+            "precision": 0.9577464788732394,
+            "recall": 0.8831168831168831,
+            "f1": 0.918918918918919,
+            "roc_auc": 0.9223276723276722,
+            "tn": 75,
+            "fp": 3,
+            "fn": 9,
+            "tp": 68,
+            "confusion_matrix": [
+              [
+                75,
+                3
+              ],
+              [
+                9,
+                68
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.038461538461538464,
+                0.8831168831168831
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 3,
+            "introduced_errors": 0
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "reference_claims": 609,
+        "evaluated_claims": 156,
+        "entity_overlap": 0,
+        "metrics": {
+          "exact": {
+            "claims": 156,
+            "positives": 77,
+            "negatives": 79,
+            "accuracy": 0.9487179487179487,
+            "precision": 1.0,
+            "recall": 0.8961038961038961,
+            "f1": 0.9452054794520548,
+            "roc_auc": 0.948051948051948,
+            "tn": 79,
+            "fp": 0,
+            "fn": 8,
+            "tp": 69,
+            "confusion_matrix": [
+              [
+                79,
+                0
+              ],
+              [
+                8,
+                69
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.8961038961038961
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 0,
+            "introduced_errors": 0
+          },
+          "forward": {
+            "claims": 156,
+            "positives": 77,
+            "negatives": 79,
+            "accuracy": 0.9487179487179487,
+            "precision": 1.0,
+            "recall": 0.8961038961038961,
+            "f1": 0.9452054794520548,
+            "roc_auc": 0.948051948051948,
+            "tn": 79,
+            "fp": 0,
+            "fn": 8,
+            "tp": 69,
+            "confusion_matrix": [
+              [
+                79,
+                0
+              ],
+              [
+                8,
+                69
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.8961038961038961
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 0,
+            "introduced_errors": 0
+          },
+          "either": {
+            "claims": 156,
+            "positives": 77,
+            "negatives": 79,
+            "accuracy": 0.9615384615384616,
+            "precision": 1.0,
+            "recall": 0.922077922077922,
+            "f1": 0.9594594594594594,
+            "roc_auc": 0.961038961038961,
+            "tn": 79,
+            "fp": 0,
+            "fn": 6,
+            "tp": 71,
+            "confusion_matrix": [
+              [
+                79,
+                0
+              ],
+              [
+                6,
+                71
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.922077922077922
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 2,
+            "introduced_errors": 0
+          },
+          "bounded": {
+            "claims": 156,
+            "positives": 77,
+            "negatives": 79,
+            "accuracy": 0.9615384615384616,
+            "precision": 1.0,
+            "recall": 0.922077922077922,
+            "f1": 0.9594594594594594,
+            "roc_auc": 0.961038961038961,
+            "tn": 79,
+            "fp": 0,
+            "fn": 6,
+            "tp": 71,
+            "confusion_matrix": [
+              [
+                79,
+                0
+              ],
+              [
+                6,
+                71
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.922077922077922
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 2,
+            "introduced_errors": 0
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "reference_claims": 614,
+        "evaluated_claims": 151,
+        "entity_overlap": 0,
+        "metrics": {
+          "exact": {
+            "claims": 151,
+            "positives": 75,
+            "negatives": 76,
+            "accuracy": 0.9271523178807947,
+            "precision": 1.0,
+            "recall": 0.8533333333333334,
+            "f1": 0.920863309352518,
+            "roc_auc": 0.9266666666666667,
+            "tn": 76,
+            "fp": 0,
+            "fn": 11,
+            "tp": 64,
+            "confusion_matrix": [
+              [
+                76,
+                0
+              ],
+              [
+                11,
+                64
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.8533333333333334
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 0,
+            "introduced_errors": 0
+          },
+          "forward": {
+            "claims": 151,
+            "positives": 75,
+            "negatives": 76,
+            "accuracy": 0.9271523178807947,
+            "precision": 1.0,
+            "recall": 0.8533333333333334,
+            "f1": 0.920863309352518,
+            "roc_auc": 0.9266666666666667,
+            "tn": 76,
+            "fp": 0,
+            "fn": 11,
+            "tp": 64,
+            "confusion_matrix": [
+              [
+                76,
+                0
+              ],
+              [
+                11,
+                64
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.8533333333333334
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 0,
+            "introduced_errors": 0
+          },
+          "either": {
+            "claims": 151,
+            "positives": 75,
+            "negatives": 76,
+            "accuracy": 0.9337748344370861,
+            "precision": 1.0,
+            "recall": 0.8666666666666667,
+            "f1": 0.9285714285714286,
+            "roc_auc": 0.9333333333333333,
+            "tn": 76,
+            "fp": 0,
+            "fn": 10,
+            "tp": 65,
+            "confusion_matrix": [
+              [
+                76,
+                0
+              ],
+              [
+                10,
+                65
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.8666666666666667
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 1,
+            "introduced_errors": 0
+          },
+          "bounded": {
+            "claims": 151,
+            "positives": 75,
+            "negatives": 76,
+            "accuracy": 0.9337748344370861,
+            "precision": 1.0,
+            "recall": 0.8666666666666667,
+            "f1": 0.9285714285714286,
+            "roc_auc": 0.9333333333333333,
+            "tn": 76,
+            "fp": 0,
+            "fn": 10,
+            "tp": 65,
+            "confusion_matrix": [
+              [
+                76,
+                0
+              ],
+              [
+                10,
+                65
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.8666666666666667
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 1,
+            "introduced_errors": 0
+          }
+        }
+      },
+      {
+        "fold": 5,
+        "reference_claims": 614,
+        "evaluated_claims": 151,
+        "entity_overlap": 0,
+        "metrics": {
+          "exact": {
+            "claims": 151,
+            "positives": 75,
+            "negatives": 76,
+            "accuracy": 0.9470198675496688,
+            "precision": 1.0,
+            "recall": 0.8933333333333333,
+            "f1": 0.9436619718309859,
+            "roc_auc": 0.9466666666666667,
+            "tn": 76,
+            "fp": 0,
+            "fn": 8,
+            "tp": 67,
+            "confusion_matrix": [
+              [
+                76,
+                0
+              ],
+              [
+                8,
+                67
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.8933333333333333
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 0,
+            "introduced_errors": 0
+          },
+          "forward": {
+            "claims": 151,
+            "positives": 75,
+            "negatives": 76,
+            "accuracy": 0.9470198675496688,
+            "precision": 1.0,
+            "recall": 0.8933333333333333,
+            "f1": 0.9436619718309859,
+            "roc_auc": 0.9466666666666667,
+            "tn": 76,
+            "fp": 0,
+            "fn": 8,
+            "tp": 67,
+            "confusion_matrix": [
+              [
+                76,
+                0
+              ],
+              [
+                8,
+                67
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.8933333333333333
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 0,
+            "introduced_errors": 0
+          },
+          "either": {
+            "claims": 151,
+            "positives": 75,
+            "negatives": 76,
+            "accuracy": 0.9470198675496688,
+            "precision": 1.0,
+            "recall": 0.8933333333333333,
+            "f1": 0.9436619718309859,
+            "roc_auc": 0.9466666666666667,
+            "tn": 76,
+            "fp": 0,
+            "fn": 8,
+            "tp": 67,
+            "confusion_matrix": [
+              [
+                76,
+                0
+              ],
+              [
+                8,
+                67
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.8933333333333333
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 0,
+            "introduced_errors": 0
+          },
+          "bounded": {
+            "claims": 151,
+            "positives": 75,
+            "negatives": 76,
+            "accuracy": 0.9470198675496688,
+            "precision": 1.0,
+            "recall": 0.8933333333333333,
+            "f1": 0.9436619718309859,
+            "roc_auc": 0.9466666666666667,
+            "tn": 76,
+            "fp": 0,
+            "fn": 8,
+            "tp": 67,
+            "confusion_matrix": [
+              [
+                76,
+                0
+              ],
+              [
+                8,
+                67
+              ]
+            ],
+            "roc": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.8933333333333333
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "recovered": 0,
+            "introduced_errors": 0
+          }
+        }
+      }
+    ],
+    "scope": "Fixed-rule diagnostic partitions on the same enriched snapshot and previously explored labels"
+  },
+  "performance": {
+    "graph_load_seconds": 232.31232289999753,
+    "redirect_index_seconds": 0.14814840000326512,
+    "before_load": {
+      "resident_bytes": 118423552,
+      "peak_resident_bytes": 118423552,
+      "private_commit_bytes": 566951936
+    },
+    "after_graph": {
+      "resident_bytes": 1659023360,
+      "peak_resident_bytes": 2419183616,
+      "private_commit_bytes": 3406626816
+    },
+    "after_indexes": {
+      "resident_bytes": 1617707008,
+      "peak_resident_bytes": 2419183616,
+      "private_commit_bytes": 3409817600
+    },
+    "train_latency": {
+      "exact": {
+        "samples": 765,
+        "median_ms": 0.13390000094659626,
+        "p95_ms": 0.30890000198269263
+      },
+      "redirects_shared": {
+        "samples": 765,
+        "median_ms": 0.12229999992996454,
+        "p95_ms": 1.3173999977880158
+      }
+    },
+    "test_latency": {
+      "exact": {
+        "samples": 327,
+        "median_ms": 0.1140000022132881,
+        "p95_ms": 0.22680000256514177
+      },
+      "redirects_shared": {
+        "samples": 327,
+        "median_ms": 0.11810000432888046,
+        "p95_ms": 1.0413999989395961
+      }
+    }
+  }
+}
