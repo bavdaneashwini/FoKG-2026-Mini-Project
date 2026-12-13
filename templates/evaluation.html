@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Evaluation{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='evaluation.js') }}"></script>{% endblock %}
+{% macro metric(value, decimal=False) %}{% if value is none %}—{% elif decimal %}{{ "%.4f"|format(value) }}{% else %}{{ "%.2f%%"|format(value * 100) }}{% endif %}{% endmacro %}
+{% block content %}
+<header class="page-header">
+  <h1>Evaluation</h1>
+  <p>Official FoKG benchmark scores and diagnostics on the labeled training set.</p>
+</header>
+<section class="panel">
+  <h2>Official GERBIL ROC-AUC</h2>
+  {% if gerbil_splits %}
+  <div class="scroll"><table class="data-table gerbil-table">
+    <thead><tr><th scope="col">Reference dataset</th><th scope="col">Statements</th><th scope="col">ROC-AUC</th><th scope="col">Experiment</th></tr></thead>
+    <tbody>{% for split in gerbil_splits %}
+      <tr><th scope="row">{{ split.dataset }}</th><td>{{ split.prediction_count }}</td><td><strong>{{ metric(split.roc_auc, True) }}</strong></td><td><a href="{{ split.url }}">View result</a></td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  <details class="point-data"><summary>Official run screenshots</summary>
+    {% for split in gerbil_splits %}
+      <figure class="result-screenshot"><img loading="lazy" src="{{ url_for('official_screenshot', name=split.image) }}" alt="GERBIL experiment for {{ split.dataset }} showing ROC-AUC {{ metric(split.roc_auc, True)|trim }}"><figcaption>{{ split.dataset }}</figcaption></figure>
+    {% endfor %}
+  </details>
+  {% else %}<p class="muted">The official result report is unavailable.</p>{% endif %}
+</section>
+{% if not selected %}
+<section class="panel section-gap empty"><h2>Evaluation reports unavailable</h2><p>Generate the local benchmark reports with <code>python -m experiments.redirect_evaluation.run</code>.</p></section>
+{% else %}
+<p class="scope">{{ "{:,}".format(summary.dataset.triples) }} reference triples · {{ summary.dataset.predicates }} predicates · {{ summary.dataset.labeled }} labeled training and {{ summary.dataset.unlabeled }} unlabeled test statements</p>
+<section aria-labelledby="training-heading" class="section-gap">
+  <h2 id="training-heading">Local training performance</h2>
+  <div class="panel filter-panel">
+    <form class="filters" method="get">
+      <label>Predicate<select name="predicate"><option value="all">All predicates</option>{% for term in predicates %}<option value="{{ term }}"{% if term == predicate %} selected{% endif %}>{{ term|rdf_name }}</option>{% endfor %}</select></label>
+      <button type="submit">Apply filter</button>
+    </form>
+    <div class="download-row"><a href="{{ url_for('evaluation_download', format='csv', predicate=predicate) }}">Download metrics CSV</a><a href="{{ url_for('evaluation_download', format='json', predicate=predicate) }}">Download JSON</a></div>
+  </div>
+  <p class="scope">{{ selected.claims }} training statements · {{ selected.positives }} labeled true · {{ selected.negatives }} labeled false</p>
+  <div class="metric-grid">
+    {% for name, key in [('Accuracy','accuracy'), ('Precision','precision'), ('Recall','recall'), ('F1-score','f1'), ('ROC-AUC','roc_auc')] %}
+      <div class="metric"><span>{{ name }}</span><strong>{{ metric(selected[key], key in ['f1', 'roc_auc']) }}</strong></div>
+    {% endfor %}
+  </div>
+</section>
+<div class="chart-grid">
+  <section class="panel">
+    <h2>Training confusion matrix</h2>
+    <table class="matrix">
+      <thead><tr><th scope="col">Actual label</th><th scope="col">Predicted false</th><th scope="col">Predicted true</th></tr></thead>
+      <tbody>{% for label, keys in [('False',['tn','fp']), ('True',['fn','tp'])] %}
+        <tr><th scope="row">{{ label }}</th>
+        {% for key in keys %}
+          {% set detail = {'tn':'True negatives', 'fp':'False positives', 'fn':'False negatives', 'tp':'True positives'}[key] %}
+          <td><button class="matrix-cell {{ 'mistake' if key in ['fp','fn'] else 'correct' }}" type="button" aria-pressed="false" aria-label="{{ detail }}, {{ selected[key] }}" data-detail="{{ detail }} · {{ selected[key] }} of {{ selected.negatives if label == 'False' else selected.positives }} actual {{ label|lower }} claims"{% if key in ['fp','fn'] %} data-href="{{ url_for('errors', predicate=predicate, category=key) }}"{% endif %}><strong>{{ selected[key] }}</strong><span>{{ detail }}</span></button></td>
+        {% endfor %}
+        </tr>
+      {% endfor %}</tbody>
+    </table>
+    <p id="matrix-detail" role="status" class="muted">Select a cell for its denominator.</p>
+    <a id="matrix-link" hidden>Open matching records</a>
+    <p><a href="{{ url_for('errors', predicate=predicate) }}">Explore training errors and RDF evidence</a></p>
+  </section>
+  <section class="panel">
+    <h2>Training ROC curve</h2>
+    {% if selected.roc %}
+      <canvas id="roc" role="img" aria-label="ROC curve for the selected labeled training statements"></canvas>
+      <div class="legend"><span>Training ROC</span><span class="chance">Chance reference</span></div>
+      <script id="roc-points" type="application/json">{{ selected.roc|tojson }}</script>
+      <details class="point-data"><summary>View plotted points</summary>
+        <table class="data-table"><thead><tr><th>False-positive rate</th><th>True-positive rate</th></tr></thead>
+          <tbody>{% for x,y in selected.roc %}<tr><td>{{ metric(x, True) }}</td><td>{{ metric(y, True) }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </details>
+    {% else %}<p class="muted">A ROC curve requires both label classes.</p>{% endif %}
+  </section>
+</div>
+<section class="panel section-gap">
+  <h2>Training performance by predicate</h2>
+  <div class="scroll"><table class="data-table">
+    <thead><tr><th scope="col">Predicate</th><th scope="col">Statements</th><th scope="col">Accuracy</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1-score</th><th scope="col">ROC-AUC</th></tr></thead>
+    <tbody>{% for term, row in predicates.items() %}
+      <tr{% if term == predicate %} class="selected-row"{% endif %}><th scope="row"><a href="{{ url_for('evaluation', predicate=term) }}">{{ term|rdf_name }}</a></th><td>{{ row.claims }}</td><td>{{ metric(row.accuracy) }}</td><td>{{ metric(row.precision) }}</td><td>{{ metric(row.recall) }}</td><td>{{ metric(row.f1) }}</td><td>{{ metric(row.roc_auc, True) }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</section>
+<section class="panel section-gap notes">
+  <h2>Evaluation scope</h2>
+  <p>The team identified redirect opportunities on the labeled training records. GERBIL computed the test ROC-AUC using held-back labels. Local class metrics and this plotted curve use training labels.</p>
+  <a href="{{ url_for('methodology') }}">Methodology and limitations</a>
+</section>
+{% endif %}
+{% endblock %}

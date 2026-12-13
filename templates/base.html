@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · FoKG 2026</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a href="{{ url_for('home') }}" class="brand"><strong>FoKG 2026</strong><span>Knowledge Graph Fact Checking</span></a>
+      <nav aria-label="Main navigation">
+        {% for key, route, text in [('checker','home','Fact Checker'), ('evaluation','evaluation','Evaluation'), ('errors','errors','Error Analysis'), ('methodology','methodology','Methodology')] %}
+          <a href="{{ url_for(route) }}"{% if page == key %} aria-current="page"{% endif %}>{{ text }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main class="shell content" id="content">{% block content %}{% endblock %}</main>
+  <footer class="shell footer">Foundations of Knowledge Graphs · Paderborn University</footer>
+</body>
+</html>

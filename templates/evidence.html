@@ -1,0 +1,24 @@
+{% macro triple(terms) %}
+  <code class="rdf">&lt;{{ terms[0] }}&gt; &lt;{{ terms[1] }}&gt; &lt;{{ terms[2] }}&gt; .</code>
+{% endmacro %}
+
+{% macro show_evidence(row) %}
+  {% for item in row.evidence %}
+    <div class="record-proof">
+      <strong>{{ 'Exact graph triple' if item.substitution == 'exact' else 'Candidate graph triple · ' ~ item.substitution ~ ' substitution' }}</strong>
+      {{ triple(item.matching_triple) }}
+      {% for role, steps in [('Subject', item.subject_steps), ('Object', item.object_steps)] %}
+        {% for step in steps %}
+          <span class="muted">{{ role }} · {{ step.direction }} traversal</span>
+          {{ triple(step.triple) }}
+        {% endfor %}
+      {% endfor %}
+    </div>
+  {% endfor %}
+  {% if row.truncated %}<p>The redirect search reached its limit. Any listed candidates are partial.</p>{% endif %}
+  {% if row.method == 'insufficient_evidence' %}<p>No exact match or qualifying single-redirect evidence was found.</p>{% endif %}
+  {% if row.alternative_objects %}
+    <strong>Other objects for this subject and predicate</strong>
+    <ul class="term-list">{% for term in row.alternative_objects %}<li><code>{{ term }}</code></li>{% endfor %}</ul>
+  {% endif %}
+{% endmacro %}

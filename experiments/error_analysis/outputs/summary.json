@@ -1,0 +1,937 @@
+{
+  "inputs": {
+    "graph": {
+      "file": "reference-kg-v3.nt",
+      "sha256": "52845dba59fa5cceff902970234c67515fdc233ed5b58ccd32dd7f5fc4a9dcfa"
+    },
+    "labeled_claims": {
+      "file": "train-data-26.txt",
+      "sha256": "f41042a2362974720f0620cf10c25e2829e5958880b4bcff071968a4646ddcfc"
+    },
+    "reference_scores": {
+      "file": "result_train.ttl",
+      "sha256": "82413b689b1de22318b152eb31ef55031729e5c3998e6087ea09196bfd24ece7"
+    }
+  },
+  "graph_triples_read": 2351211,
+  "reference_scores_matched": 765,
+  "confusion_matrix_order": {
+    "actual_rows": [
+      0,
+      1
+    ],
+    "predicted_columns": [
+      0,
+      1
+    ]
+  },
+  "protocol": {
+    "outer_folds": 5,
+    "inner_folds": 4,
+    "seed": 2026,
+    "minimum_positive_subjects": 2,
+    "minimum_rule_confidence": 0.75,
+    "threshold_grid": [
+      0.95,
+      0.9,
+      0.85,
+      0.8,
+      0.75
+    ],
+    "evidence_samples_per_category": 5
+  },
+  "overall": {
+    "exact": {
+      "claims": 765,
+      "accuracy": 0.9267973856209151,
+      "precision": 0.990909090909091,
+      "recall": 0.8605263157894737,
+      "f1": 0.9211267605633803,
+      "roc_auc": 0.9263670539986331,
+      "tn": 382,
+      "fp": 3,
+      "fn": 53,
+      "tp": 327,
+      "confusion_matrix": [
+        [
+          382,
+          3
+        ],
+        [
+          53,
+          327
+        ]
+      ]
+    },
+    "paths": {
+      "claims": 765,
+      "accuracy": 0.9254901960784314,
+      "precision": 0.9879154078549849,
+      "recall": 0.8605263157894737,
+      "f1": 0.919831223628692,
+      "roc_auc": 0.9261859193438141,
+      "tn": 381,
+      "fp": 4,
+      "fn": 53,
+      "tp": 327,
+      "confusion_matrix": [
+        [
+          381,
+          4
+        ],
+        [
+          53,
+          327
+        ]
+      ]
+    }
+  },
+  "per_predicate": {
+    "http://dbpedia.org/ontology/academicDiscipline": {
+      "exact": {
+        "claims": 69,
+        "accuracy": 0.9565217391304348,
+        "precision": 1.0,
+        "recall": 0.9117647058823529,
+        "f1": 0.9538461538461539,
+        "roc_auc": 0.9558823529411764,
+        "tn": 35,
+        "fp": 0,
+        "fn": 3,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            3,
+            31
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 69,
+        "accuracy": 0.9565217391304348,
+        "precision": 1.0,
+        "recall": 0.9117647058823529,
+        "f1": 0.9538461538461539,
+        "roc_auc": 0.9558823529411764,
+        "tn": 35,
+        "fp": 0,
+        "fn": 3,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            3,
+            31
+          ]
+        ]
+      }
+    },
+    "http://dbpedia.org/ontology/affiliation": {
+      "exact": {
+        "claims": 69,
+        "accuracy": 0.8260869565217391,
+        "precision": 1.0,
+        "recall": 0.6470588235294118,
+        "f1": 0.7857142857142857,
+        "roc_auc": 0.8235294117647058,
+        "tn": 35,
+        "fp": 0,
+        "fn": 12,
+        "tp": 22,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            12,
+            22
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 69,
+        "accuracy": 0.8260869565217391,
+        "precision": 1.0,
+        "recall": 0.6470588235294118,
+        "f1": 0.7857142857142857,
+        "roc_auc": 0.8235294117647058,
+        "tn": 35,
+        "fp": 0,
+        "fn": 12,
+        "tp": 22,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            12,
+            22
+          ]
+        ]
+      }
+    },
+    "http://dbpedia.org/ontology/award": {
+      "exact": {
+        "claims": 69,
+        "accuracy": 0.8840579710144928,
+        "precision": 0.90625,
+        "recall": 0.8529411764705882,
+        "f1": 0.8787878787878788,
+        "roc_auc": 0.8836134453781512,
+        "tn": 32,
+        "fp": 3,
+        "fn": 5,
+        "tp": 29,
+        "confusion_matrix": [
+          [
+            32,
+            3
+          ],
+          [
+            5,
+            29
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 69,
+        "accuracy": 0.8840579710144928,
+        "precision": 0.90625,
+        "recall": 0.8529411764705882,
+        "f1": 0.8787878787878788,
+        "roc_auc": 0.8836134453781512,
+        "tn": 32,
+        "fp": 3,
+        "fn": 5,
+        "tp": 29,
+        "confusion_matrix": [
+          [
+            32,
+            3
+          ],
+          [
+            5,
+            29
+          ]
+        ]
+      }
+    },
+    "http://dbpedia.org/ontology/birthPlace": {
+      "exact": {
+        "claims": 70,
+        "accuracy": 0.9428571428571428,
+        "precision": 1.0,
+        "recall": 0.8857142857142857,
+        "f1": 0.9393939393939394,
+        "roc_auc": 0.9428571428571428,
+        "tn": 35,
+        "fp": 0,
+        "fn": 4,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            4,
+            31
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 70,
+        "accuracy": 0.9428571428571428,
+        "precision": 1.0,
+        "recall": 0.8857142857142857,
+        "f1": 0.9393939393939394,
+        "roc_auc": 0.9428571428571428,
+        "tn": 35,
+        "fp": 0,
+        "fn": 4,
+        "tp": 31,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            4,
+            31
+          ]
+        ]
+      }
+    },
+    "http://dbpedia.org/ontology/chancellor": {
+      "exact": {
+        "claims": 68,
+        "accuracy": 0.8382352941176471,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "roc_auc": 0.8333333333333333,
+        "tn": 35,
+        "fp": 0,
+        "fn": 11,
+        "tp": 22,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            11,
+            22
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 68,
+        "accuracy": 0.8382352941176471,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "roc_auc": 0.8333333333333333,
+        "tn": 35,
+        "fp": 0,
+        "fn": 11,
+        "tp": 22,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            11,
+            22
+          ]
+        ]
+      }
+    },
+    "http://dbpedia.org/ontology/city": {
+      "exact": {
+        "claims": 70,
+        "accuracy": 0.9,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888,
+        "roc_auc": 0.9,
+        "tn": 35,
+        "fp": 0,
+        "fn": 7,
+        "tp": 28,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            7,
+            28
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 70,
+        "accuracy": 0.8857142857142857,
+        "precision": 0.9655172413793104,
+        "recall": 0.8,
+        "f1": 0.875,
+        "roc_auc": 0.8971428571428572,
+        "tn": 34,
+        "fp": 1,
+        "fn": 7,
+        "tp": 28,
+        "confusion_matrix": [
+          [
+            34,
+            1
+          ],
+          [
+            7,
+            28
+          ]
+        ]
+      }
+    },
+    "http://dbpedia.org/ontology/deathPlace": {
+      "exact": {
+        "claims": 70,
+        "accuracy": 0.9571428571428572,
+        "precision": 1.0,
+        "recall": 0.9142857142857143,
+        "f1": 0.9552238805970149,
+        "roc_auc": 0.9571428571428571,
+        "tn": 35,
+        "fp": 0,
+        "fn": 3,
+        "tp": 32,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            3,
+            32
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 70,
+        "accuracy": 0.9571428571428572,
+        "precision": 1.0,
+        "recall": 0.9142857142857143,
+        "f1": 0.9552238805970149,
+        "roc_auc": 0.9571428571428571,
+        "tn": 35,
+        "fp": 0,
+        "fn": 3,
+        "tp": 32,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            3,
+            32
+          ]
+        ]
+      }
+    },
+    "http://dbpedia.org/ontology/director": {
+      "exact": {
+        "claims": 70,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 70,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ]
+      }
+    },
+    "http://dbpedia.org/ontology/producer": {
+      "exact": {
+        "claims": 70,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 70,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ]
+      }
+    },
+    "http://dbpedia.org/ontology/productionCompany": {
+      "exact": {
+        "claims": 70,
+        "accuracy": 0.9285714285714286,
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "f1": 0.9230769230769231,
+        "roc_auc": 0.9285714285714286,
+        "tn": 35,
+        "fp": 0,
+        "fn": 5,
+        "tp": 30,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            5,
+            30
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 70,
+        "accuracy": 0.9285714285714286,
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "f1": 0.9230769230769231,
+        "roc_auc": 0.9285714285714286,
+        "tn": 35,
+        "fp": 0,
+        "fn": 5,
+        "tp": 30,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            5,
+            30
+          ]
+        ]
+      }
+    },
+    "http://dbpedia.org/ontology/starring": {
+      "exact": {
+        "claims": 70,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 70,
+        "accuracy": 0.9857142857142858,
+        "precision": 1.0,
+        "recall": 0.9714285714285714,
+        "f1": 0.9855072463768116,
+        "roc_auc": 0.9857142857142858,
+        "tn": 35,
+        "fp": 0,
+        "fn": 1,
+        "tp": 34,
+        "confusion_matrix": [
+          [
+            35,
+            0
+          ],
+          [
+            1,
+            34
+          ]
+        ]
+      }
+    }
+  },
+  "fold_metrics": {
+    "1": {
+      "exact": {
+        "claims": 153,
+        "accuracy": 0.9150326797385621,
+        "precision": 0.9846153846153847,
+        "recall": 0.8421052631578947,
+        "f1": 0.9078014184397163,
+        "roc_auc": 0.9145591250854408,
+        "tn": 76,
+        "fp": 1,
+        "fn": 12,
+        "tp": 64,
+        "confusion_matrix": [
+          [
+            76,
+            1
+          ],
+          [
+            12,
+            64
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 153,
+        "accuracy": 0.9150326797385621,
+        "precision": 0.9846153846153847,
+        "recall": 0.8421052631578947,
+        "f1": 0.9078014184397163,
+        "roc_auc": 0.9145591250854408,
+        "tn": 76,
+        "fp": 1,
+        "fn": 12,
+        "tp": 64,
+        "confusion_matrix": [
+          [
+            76,
+            1
+          ],
+          [
+            12,
+            64
+          ]
+        ]
+      }
+    },
+    "2": {
+      "exact": {
+        "claims": 153,
+        "accuracy": 0.934640522875817,
+        "precision": 1.0,
+        "recall": 0.868421052631579,
+        "f1": 0.9295774647887324,
+        "roc_auc": 0.9342105263157895,
+        "tn": 77,
+        "fp": 0,
+        "fn": 10,
+        "tp": 66,
+        "confusion_matrix": [
+          [
+            77,
+            0
+          ],
+          [
+            10,
+            66
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 153,
+        "accuracy": 0.934640522875817,
+        "precision": 1.0,
+        "recall": 0.868421052631579,
+        "f1": 0.9295774647887324,
+        "roc_auc": 0.9342105263157895,
+        "tn": 77,
+        "fp": 0,
+        "fn": 10,
+        "tp": 66,
+        "confusion_matrix": [
+          [
+            77,
+            0
+          ],
+          [
+            10,
+            66
+          ]
+        ]
+      }
+    },
+    "3": {
+      "exact": {
+        "claims": 153,
+        "accuracy": 0.9215686274509803,
+        "precision": 0.9848484848484849,
+        "recall": 0.8552631578947368,
+        "f1": 0.9154929577464789,
+        "roc_auc": 0.9211380724538618,
+        "tn": 76,
+        "fp": 1,
+        "fn": 11,
+        "tp": 65,
+        "confusion_matrix": [
+          [
+            76,
+            1
+          ],
+          [
+            11,
+            65
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 153,
+        "accuracy": 0.9150326797385621,
+        "precision": 0.9701492537313433,
+        "recall": 0.8552631578947368,
+        "f1": 0.9090909090909091,
+        "roc_auc": 0.9201982228298017,
+        "tn": 75,
+        "fp": 2,
+        "fn": 11,
+        "tp": 65,
+        "confusion_matrix": [
+          [
+            75,
+            2
+          ],
+          [
+            11,
+            65
+          ]
+        ]
+      }
+    },
+    "4": {
+      "exact": {
+        "claims": 153,
+        "accuracy": 0.9477124183006536,
+        "precision": 0.9857142857142858,
+        "recall": 0.9078947368421053,
+        "f1": 0.9452054794520548,
+        "roc_auc": 0.9474538619275462,
+        "tn": 76,
+        "fp": 1,
+        "fn": 7,
+        "tp": 69,
+        "confusion_matrix": [
+          [
+            76,
+            1
+          ],
+          [
+            7,
+            69
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 153,
+        "accuracy": 0.9477124183006536,
+        "precision": 0.9857142857142858,
+        "recall": 0.9078947368421053,
+        "f1": 0.9452054794520548,
+        "roc_auc": 0.9474538619275462,
+        "tn": 76,
+        "fp": 1,
+        "fn": 7,
+        "tp": 69,
+        "confusion_matrix": [
+          [
+            76,
+            1
+          ],
+          [
+            7,
+            69
+          ]
+        ]
+      }
+    },
+    "5": {
+      "exact": {
+        "claims": 153,
+        "accuracy": 0.9150326797385621,
+        "precision": 1.0,
+        "recall": 0.8289473684210527,
+        "f1": 0.9064748201438849,
+        "roc_auc": 0.9144736842105263,
+        "tn": 77,
+        "fp": 0,
+        "fn": 13,
+        "tp": 63,
+        "confusion_matrix": [
+          [
+            77,
+            0
+          ],
+          [
+            13,
+            63
+          ]
+        ]
+      },
+      "paths": {
+        "claims": 153,
+        "accuracy": 0.9150326797385621,
+        "precision": 1.0,
+        "recall": 0.8289473684210527,
+        "f1": 0.9064748201438849,
+        "roc_auc": 0.9144736842105263,
+        "tn": 77,
+        "fp": 0,
+        "fn": 13,
+        "tp": 63,
+        "confusion_matrix": [
+          [
+            77,
+            0
+          ],
+          [
+            13,
+            63
+          ]
+        ]
+      }
+    }
+  },
+  "fold_mean_and_sample_sd": {
+    "exact": {
+      "accuracy": {
+        "mean": 0.926797385620915,
+        "sample_std": 0.01416959698606458
+      },
+      "precision": {
+        "mean": 0.9910356310356311,
+        "sample_std": 0.008193547460128152
+      },
+      "recall": {
+        "mean": 0.8605263157894737,
+        "sample_std": 0.03029174850847723
+      },
+      "f1": {
+        "mean": 0.9209104281141735,
+        "sample_std": 0.0163932069889494
+      },
+      "roc_auc": {
+        "mean": 0.926367053998633,
+        "sample_std": 0.014268805177309734
+      }
+    },
+    "paths": {
+      "accuracy": {
+        "mean": 0.9254901960784313,
+        "sample_std": 0.015046881612054041
+      },
+      "precision": {
+        "mean": 0.9880957848122027,
+        "sample_std": 0.012482821994589305
+      },
+      "recall": {
+        "mean": 0.8605263157894737,
+        "sample_std": 0.03029174850847723
+      },
+      "f1": {
+        "mean": 0.9196300183830595,
+        "sample_std": 0.01715447274684478
+      },
+      "roc_auc": {
+        "mean": 0.9261790840738209,
+        "sample_std": 0.014360804045063963
+      }
+    }
+  },
+  "error_evidence": {
+    "false_negative": {
+      "claims": 53,
+      "with_missing_terms": 0,
+      "with_other_objects": 28,
+      "with_forward_two_hop_path": 40,
+      "with_inverse_two_hop_path": 50,
+      "with_eligible_path_pattern": 12,
+      "with_alias_substitution": 8
+    },
+    "false_positive": {
+      "claims": 3,
+      "with_missing_terms": 0,
+      "with_other_objects": 3,
+      "with_forward_two_hop_path": 3,
+      "with_inverse_two_hop_path": 3,
+      "with_eligible_path_pattern": 0,
+      "with_alias_substitution": 0
+    }
+  },
+  "alias_and_name_properties": {
+    "http://dbpedia.org/ontology/wikiPageRedirects": {
+      "in_graph": 6301,
+      "touching_claim_endpoints": 5153
+    },
+    "http://www.w3.org/2000/01/rdf-schema#label": {
+      "in_graph": 0,
+      "touching_claim_endpoints": 0
+    },
+    "http://www.w3.org/2002/07/owl#sameAs": {
+      "in_graph": 0,
+      "touching_claim_endpoints": 0
+    },
+    "http://www.w3.org/2004/02/skos/core#altLabel": {
+      "in_graph": 0,
+      "touching_claim_endpoints": 0
+    },
+    "http://www.w3.org/2004/02/skos/core#exactMatch": {
+      "in_graph": 0,
+      "touching_claim_endpoints": 0
+    },
+    "http://xmlns.com/foaf/0.1/name": {
+      "in_graph": 0,
+      "touching_claim_endpoints": 0
+    }
+  },
+  "alias_probe_on_exact_misses": {
+    "0": {
+      "claims_checked": 382,
+      "claims_with_substitution": 0
+    },
+    "1": {
+      "claims_checked": 53,
+      "claims_with_substitution": 8
+    }
+  },
+  "path_decisions_on_exact_misses": {
+    "ranked_true_claims": 0,
+    "ranked_false_claims": 1,
+    "promoted_true_claims": 0,
+    "promoted_false_claims": 1
+  }
+}

@@ -1,9 +1,42 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FoKG 2026 Fact Checker</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17233a;font:16px system-ui,sans-serif}main{max-width:740px;margin:48px auto;padding:32px;background:white;border:1px solid #dbe3ed;border-radius:16px}h1{margin:8px 0}p{line-height:1.6;color:#475569}label{display:block;font-weight:600;margin:18px 0 6px}input{width:100%;padding:12px;border:1px solid #94a3b8;border-radius:7px;font:inherit}button{padding:12px 20px;border:0;border-radius:7px;background:#244a83;color:white;font:inherit;cursor:pointer;margin-top:20px}button:disabled{opacity:.5}#result{margin-top:24px;padding:18px;background:#f1f5f9;border-radius:8px;overflow-wrap:anywhere}small{color:#475569}@media(max-width:780px){main{margin:16px;padding:20px}}
-</style></head><body><main><small>FOUNDATIONS OF KNOWLEDGE GRAPHS · 2026</small><h1>Fact Checker</h1><p>Check whether an RDF triple is present in the enriched DBpedia reference graph.</p><p id="status" role="status">Checking graph status…</p><form id="factForm"><label for="subject">Subject URI</label><input id="subject" required placeholder="http://dbpedia.org/resource/Berlin"><label for="predicate">Predicate URI</label><input id="predicate" required placeholder="http://dbpedia.org/ontology/country"><label for="object">Object URI</label><input id="object" required placeholder="http://dbpedia.org/resource/Germany"><button id="check" disabled>Check fact</button></form><section id="result" role="status" hidden><strong id="verdict"></strong><p id="score"></p></section><p><small>A missing triple is not proof of falsehood. The membership score is binary, not a calibrated probability. This demonstration uses a fixed local graph.</small></p></main><script>
-const el=id=>document.getElementById(id);
-async function status(){try{const r=await fetch('/api/status');const d=await r.json();el('status').textContent=d.ready?`Graph ready · ${d.triples.toLocaleString()} triples`:'Graph unavailable';el('check').disabled=!d.ready;}catch{el('status').textContent='Connection unavailable';}}
-status();
-el('factForm').addEventListener('submit',async e=>{e.preventDefault();el('check').disabled=true;el('result').hidden=false;el('verdict').textContent='Checking…';el('score').textContent='';try{const body=Object.fromEntries(['subject','predicate','object'].map(k=>[k,el(k).value.trim()]));const r=await fetch('/api/check-fact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');el('verdict').textContent=d.message;el('score').textContent=`Graph membership score: ${d.membership_score}`;}catch(e){el('verdict').textContent=e.message;}finally{el('check').disabled=false;}});
-</script></body></html>
+{% extends "base.html" %}
+{% block title %}Fact Checker{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='checker.js') }}"></script>{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h1>Knowledge Graph Fact Checking</h1>
+  <p>RDF statement verification with redirect-aware entity resolution</p>
+</header>
+<div class="checker-layout">
+  <section class="panel input-panel">
+    <div class="section-heading"><h2>RDF claim</h2><span id="status" class="tag" role="status">Checking graph…</span></div>
+    <div class="examples"><span>Try an example</span><button type="button" class="secondary example" data-example="exact">Film director</button><button type="button" class="secondary example" data-example="redirect">Redirected college name</button></div>
+    <form id="factForm" data-check-url="{{ url_for('check_fact') }}" data-status-url="{{ url_for('status') }}">
+      <label for="subject">Subject URI</label>
+      <input id="subject" name="subject" type="url" required spellcheck="false" placeholder="http://dbpedia.org/resource/Haunted_Valley">
+      <label for="predicate">Predicate URI</label>
+      <input id="predicate" name="predicate" type="url" required spellcheck="false" placeholder="http://dbpedia.org/ontology/director">
+      <label for="object">Object URI</label>
+      <input id="object" name="object" type="url" required spellcheck="false" placeholder="http://dbpedia.org/resource/George_Marshall_(director)">
+      <div class="actions"><button id="check" type="submit" disabled>Check fact</button><button class="secondary" id="reset" type="reset">Reset</button></div>
+    </form>
+  </section>
+  <section class="panel result-panel" aria-labelledby="evidence-heading">
+    <div class="section-heading"><h2 id="evidence-heading">Evidence</h2><button class="secondary" type="button" id="copy" hidden>Copy RDF</button></div>
+    <p id="verdict" role="status">Submit a claim to inspect its evidence.</p>
+    <p id="inputError" class="error-message" role="alert" hidden></p>
+    <div id="result" hidden>
+      <dl class="scorecard">
+        <div><dt>Verification method</dt><dd id="method"></dd></div>
+        <div><dt>Prediction score</dt><dd id="score"></dd></div>
+        <div><dt>Exact membership</dt><dd id="membership"></dd></div>
+      </dl>
+      <h3>Original RDF triple</h3><code class="rdf" id="original"></code>
+      <div id="matching"></div>
+      <div id="alternatives" hidden><h3>Other objects for this subject and predicate</h3><ul class="term-list" id="objects"></ul></div>
+      <p class="muted" id="notes"></p>
+      <p class="muted" id="copy-status" role="status"></p>
+    </div>
+  </section>
+</div>
+<p class="scope">Score 1 indicates sufficient support in the reference graph. Score 0 leaves the claim unresolved.</p>
+{% endblock %}

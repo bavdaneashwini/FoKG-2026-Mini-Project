@@ -1,0 +1,1966 @@
+[
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_139",
+    "subject": "http://dbpedia.org/resource/Donald_Kagan",
+    "predicate": "http://dbpedia.org/ontology/award",
+    "object": "http://dbpedia.org/resource/National_Humanities_Medal",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_147",
+    "subject": "http://dbpedia.org/resource/David_Gries",
+    "predicate": "http://dbpedia.org/ontology/award",
+    "object": "http://dbpedia.org/resource/Taylor_Booth_(mathematician)",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/American_Federation_of_Information_Processing_Societies",
+      "http://dbpedia.org/resource/Association_for_Computing_Machinery",
+      "http://dbpedia.org/resource/IEEE_Computer_Society"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_158",
+    "subject": "http://dbpedia.org/resource/Ted_Janssen",
+    "predicate": "http://dbpedia.org/ontology/award",
+    "object": "http://dbpedia.org/resource/International_Union_of_Crystallography",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/Ted_Janssen",
+          "http://dbpedia.org/ontology/award",
+          "http://dbpedia.org/resource/Ewald_Prize"
+        ],
+        "substitution": "object",
+        "subject_steps": [],
+        "object_steps": [
+          {
+            "source": "http://dbpedia.org/resource/Ewald_Prize",
+            "destination": "http://dbpedia.org/resource/International_Union_of_Crystallography",
+            "direction": "reverse",
+            "triple": [
+              "http://dbpedia.org/resource/Ewald_Prize",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/International_Union_of_Crystallography"
+            ]
+          }
+        ],
+        "branching": false
+      }
+    ],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Ewald_Prize",
+      "http://dbpedia.org/resource/Gregori_Aminoff_Prize"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_162",
+    "subject": "http://dbpedia.org/resource/Frank_Wilczek",
+    "predicate": "http://dbpedia.org/ontology/award",
+    "object": "http://dbpedia.org/resource/Dirac_Medal",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/Frank_Wilczek",
+          "http://dbpedia.org/ontology/award",
+          "http://dbpedia.org/resource/Dirac_Medal_(ICTP)"
+        ],
+        "substitution": "object",
+        "subject_steps": [],
+        "object_steps": [
+          {
+            "source": "http://dbpedia.org/resource/Dirac_Medal_(ICTP)",
+            "destination": "http://dbpedia.org/resource/Dirac_Medal",
+            "direction": "reverse",
+            "triple": [
+              "http://dbpedia.org/resource/Dirac_Medal_(ICTP)",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/Dirac_Medal"
+            ]
+          }
+        ],
+        "branching": false
+      }
+    ],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Dirac_Medal_(ICTP)",
+      "http://dbpedia.org/resource/King_Faisal_Prize",
+      "http://dbpedia.org/resource/Lilienfeld_Prize",
+      "http://dbpedia.org/resource/Lorentz_Medal",
+      "http://dbpedia.org/resource/MacArthur_Fellows_Program",
+      "http://dbpedia.org/resource/Nobel_Prize_in_Physics",
+      "http://dbpedia.org/resource/Sakurai_Prize",
+      "http://dbpedia.org/resource/Templeton_Prize"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_163",
+    "subject": "http://dbpedia.org/resource/Pardis_Sabeti",
+    "predicate": "http://dbpedia.org/ontology/award",
+    "object": "http://dbpedia.org/resource/The_Paul_&_Daisy_Soros_Fellowships_for_New_Americans",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/National_Academy_of_Medicine",
+      "http://dbpedia.org/resource/Time_100"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_198",
+    "subject": "http://dbpedia.org/resource/Kenneth_G._Wilson",
+    "predicate": "http://dbpedia.org/ontology/award",
+    "object": "http://dbpedia.org/resource/Franklin_Medal",
+    "label": 0,
+    "decisions": {
+      "exact": 1,
+      "forward": 1,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 1
+    },
+    "scores": {
+      "exact": 1,
+      "forward": 1,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 1.0
+    },
+    "verification": "exact_match",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/Kenneth_G._Wilson",
+          "http://dbpedia.org/ontology/award",
+          "http://dbpedia.org/resource/Franklin_Medal"
+        ],
+        "substitution": "exact",
+        "subject_steps": [],
+        "object_steps": []
+      }
+    ],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Australian_Institute_of_Physics",
+      "http://dbpedia.org/resource/Boltzmann_Medal",
+      "http://dbpedia.org/resource/Dannie_Heineman_Prize_for_Mathematical_Physics",
+      "http://dbpedia.org/resource/Eringen_Medal",
+      "http://dbpedia.org/resource/Nobel_Prize_in_Physics",
+      "http://dbpedia.org/resource/Wolf_Prize"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_2",
+    "subject": "http://dbpedia.org/resource/Paul_Milgrom",
+    "predicate": "http://dbpedia.org/ontology/academicDiscipline",
+    "object": "http://dbpedia.org/resource/Economics",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_200",
+    "subject": "http://dbpedia.org/resource/J._Robert_Oppenheimer",
+    "predicate": "http://dbpedia.org/ontology/award",
+    "object": "http://dbpedia.org/resource/Medal_for_Merit",
+    "label": 0,
+    "decisions": {
+      "exact": 1,
+      "forward": 1,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 1
+    },
+    "scores": {
+      "exact": 1,
+      "forward": 1,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 1.0
+    },
+    "verification": "exact_match",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/J._Robert_Oppenheimer",
+          "http://dbpedia.org/ontology/award",
+          "http://dbpedia.org/resource/Medal_for_Merit"
+        ],
+        "substitution": "exact",
+        "subject_steps": [],
+        "object_steps": []
+      }
+    ],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Enrico_Fermi_Award"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_204",
+    "subject": "http://dbpedia.org/resource/John_Bardeen",
+    "predicate": "http://dbpedia.org/ontology/award",
+    "object": "http://dbpedia.org/resource/Franklin_Medal",
+    "label": 0,
+    "decisions": {
+      "exact": 1,
+      "forward": 1,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 1
+    },
+    "scores": {
+      "exact": 1,
+      "forward": 1,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 1.0
+    },
+    "verification": "exact_match",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/John_Bardeen",
+          "http://dbpedia.org/ontology/award",
+          "http://dbpedia.org/resource/Franklin_Medal"
+        ],
+        "substitution": "exact",
+        "subject_steps": [],
+        "object_steps": []
+      }
+    ],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Fellow_of_the_Royal_Society",
+      "http://dbpedia.org/resource/Harold_Pender_Award",
+      "http://dbpedia.org/resource/IEEE_Medal_of_Honor",
+      "http://dbpedia.org/resource/International_Conference_on_Low_Temperature_Physics",
+      "http://dbpedia.org/resource/Lomonosov_Gold_Medal",
+      "http://dbpedia.org/resource/National_Medal_of_Science",
+      "http://dbpedia.org/resource/Nobel_Prize_in_Physics",
+      "http://dbpedia.org/resource/Oliver_E._Buckley_Prize"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_211",
+    "subject": "http://dbpedia.org/resource/Northern_University_of_Business_and_Technology_Khulna",
+    "predicate": "http://dbpedia.org/ontology/affiliation",
+    "object": "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/Northern_University_of_Business_and_Technology_Khulna",
+          "http://dbpedia.org/ontology/affiliation",
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+        ],
+        "substitution": "object",
+        "subject_steps": [],
+        "object_steps": [
+          {
+            "source": "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+            "destination": "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh",
+            "direction": "forward",
+            "triple": [
+              "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+            ]
+          }
+        ],
+        "branching": false
+      },
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/Northern_University_of_Business_and_Technology_Khulna",
+          "http://dbpedia.org/ontology/affiliation",
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+        ],
+        "substitution": "object",
+        "subject_steps": [],
+        "object_steps": [
+          {
+            "source": "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh",
+            "destination": "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+            "direction": "reverse",
+            "triple": [
+              "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)"
+            ]
+          }
+        ],
+        "branching": false
+      }
+    ],
+    "cycle": true,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_213",
+    "subject": "http://dbpedia.org/resource/University_of_Edinburgh",
+    "predicate": "http://dbpedia.org/ontology/affiliation",
+    "object": "http://dbpedia.org/resource/Universitas_21",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_215",
+    "subject": "http://dbpedia.org/resource/University_of_Technology_Sarawak",
+    "predicate": "http://dbpedia.org/ontology/affiliation",
+    "object": "http://dbpedia.org/resource/University_of_Canterbury",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_219",
+    "subject": "http://dbpedia.org/resource/University_of_Rajshahi",
+    "predicate": "http://dbpedia.org/ontology/affiliation",
+    "object": "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": true,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_222",
+    "subject": "http://dbpedia.org/resource/St._Paul's_University_College",
+    "predicate": "http://dbpedia.org/ontology/affiliation",
+    "object": "http://dbpedia.org/resource/University_of_Waterloo",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 1,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 1,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/United_College,_Waterloo",
+          "http://dbpedia.org/ontology/affiliation",
+          "http://dbpedia.org/resource/University_of_Waterloo"
+        ],
+        "substitution": "subject",
+        "subject_steps": [
+          {
+            "source": "http://dbpedia.org/resource/St._Paul's_University_College",
+            "destination": "http://dbpedia.org/resource/United_College,_Waterloo",
+            "direction": "forward",
+            "triple": [
+              "http://dbpedia.org/resource/St._Paul's_University_College",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/United_College,_Waterloo"
+            ]
+          }
+        ],
+        "object_steps": [],
+        "branching": false
+      }
+    ],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_230",
+    "subject": "http://dbpedia.org/resource/University_of_Victoria",
+    "predicate": "http://dbpedia.org/ontology/affiliation",
+    "object": "http://dbpedia.org/resource/Canadian_Bureau_for_International_Education",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Canadian_University_Press",
+      "http://dbpedia.org/resource/Canadian_University_Society_for_Intercollegiate_Debate",
+      "http://dbpedia.org/resource/International_Association_of_Universities",
+      "http://dbpedia.org/resource/Universities_Canada"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_231",
+    "subject": "http://dbpedia.org/resource/University_of_Sheffield",
+    "predicate": "http://dbpedia.org/ontology/affiliation",
+    "object": "http://dbpedia.org/resource/Association_of_Commonwealth_Universities",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_235",
+    "subject": "http://dbpedia.org/resource/University_of_Science_and_Technology_Chittagong",
+    "predicate": "http://dbpedia.org/ontology/affiliation",
+    "object": "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/University_of_Science_and_Technology_Chittagong",
+          "http://dbpedia.org/ontology/affiliation",
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+        ],
+        "substitution": "object",
+        "subject_steps": [],
+        "object_steps": [
+          {
+            "source": "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+            "destination": "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh",
+            "direction": "forward",
+            "triple": [
+              "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+            ]
+          }
+        ],
+        "branching": false
+      },
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/University_of_Science_and_Technology_Chittagong",
+          "http://dbpedia.org/ontology/affiliation",
+          "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+        ],
+        "substitution": "object",
+        "subject_steps": [],
+        "object_steps": [
+          {
+            "source": "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh",
+            "destination": "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)",
+            "direction": "reverse",
+            "triple": [
+              "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/University_Grants_Commission_(Bangladesh)"
+            ]
+          }
+        ],
+        "branching": false
+      }
+    ],
+    "cycle": true,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/University_Grants_Commission_of_Bangladesh"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_237",
+    "subject": "http://dbpedia.org/resource/University_of_Portsmouth",
+    "predicate": "http://dbpedia.org/ontology/affiliation",
+    "object": "http://dbpedia.org/resource/University_Alliance",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_238",
+    "subject": "http://dbpedia.org/resource/University_of_Technology_Malaysia",
+    "predicate": "http://dbpedia.org/ontology/affiliation",
+    "object": "http://dbpedia.org/resource/Association_of_Commonwealth_Universities",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://apucen.usm.my/",
+      "http://dbpedia.org/resource/Association_of_Southeast_Asian_Institutions_of_Higher_Learning",
+      "http://dbpedia.org/resource/ICESCO"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_240",
+    "subject": "http://dbpedia.org/resource/University_of_Westminster",
+    "predicate": "http://dbpedia.org/ontology/affiliation",
+    "object": "http://dbpedia.org/resource/Association_of_Commonwealth_Universities",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_241",
+    "subject": "http://dbpedia.org/resource/University_of_Limerick",
+    "predicate": "http://dbpedia.org/ontology/affiliation",
+    "object": "http://dbpedia.org/resource/Irish_Universities_Association",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_29",
+    "subject": "http://dbpedia.org/resource/Thomas_Ollendick",
+    "predicate": "http://dbpedia.org/ontology/academicDiscipline",
+    "object": "http://dbpedia.org/resource/Developmental_psychology",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/Thomas_Ollendick",
+          "http://dbpedia.org/ontology/academicDiscipline",
+          "http://dbpedia.org/resource/Child_psychology"
+        ],
+        "substitution": "object",
+        "subject_steps": [],
+        "object_steps": [
+          {
+            "source": "http://dbpedia.org/resource/Child_psychology",
+            "destination": "http://dbpedia.org/resource/Developmental_psychology",
+            "direction": "reverse",
+            "triple": [
+              "http://dbpedia.org/resource/Child_psychology",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/Developmental_psychology"
+            ]
+          }
+        ],
+        "branching": false
+      }
+    ],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Child_psychology"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_305",
+    "subject": "http://dbpedia.org/resource/Vampire_Circus",
+    "predicate": "http://dbpedia.org/ontology/producer",
+    "object": "http://dbpedia.org/resource/Michael_Carreras",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Wilbur_Stark"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_350",
+    "subject": "http://dbpedia.org/resource/University_of_Leicester",
+    "predicate": "http://dbpedia.org/ontology/chancellor",
+    "object": "http://dbpedia.org/resource/David_Willetts",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Maggie_Aderin-Pocock"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_352",
+    "subject": "http://dbpedia.org/resource/University_of_Information_Technology_and_Sciences",
+    "predicate": "http://dbpedia.org/ontology/chancellor",
+    "object": "http://dbpedia.org/resource/Abdul_Hamid_(politician)",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_356",
+    "subject": "http://dbpedia.org/resource/University_of_Waikato",
+    "predicate": "http://dbpedia.org/ontology/chancellor",
+    "object": "http://dbpedia.org/resource/Anand_Satyanand",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_360",
+    "subject": "http://dbpedia.org/resource/University_of_Technology_Sarawak",
+    "predicate": "http://dbpedia.org/ontology/chancellor",
+    "object": "http://dbpedia.org/resource/Abdul_Taib_Mahmud",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Wan_Junaidi_Tuanku_Jaafar"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_361",
+    "subject": "http://dbpedia.org/resource/University_of_Sheffield",
+    "predicate": "http://dbpedia.org/ontology/chancellor",
+    "object": "http://dbpedia.org/resource/Anne_Rafferty",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_364",
+    "subject": "http://dbpedia.org/resource/University_of_Portsmouth",
+    "predicate": "http://dbpedia.org/ontology/chancellor",
+    "object": "http://dbpedia.org/resource/Karen_Blackett",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_368",
+    "subject": "http://dbpedia.org/resource/University_of_Lincoln",
+    "predicate": "http://dbpedia.org/ontology/chancellor",
+    "object": "http://dbpedia.org/resource/Victor_Adebowale,_Baron_Adebowale",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Ajay_Kakkar,_Baron_Kakkar"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_370",
+    "subject": "http://dbpedia.org/resource/University_of_Limerick",
+    "predicate": "http://dbpedia.org/ontology/chancellor",
+    "object": "http://dbpedia.org/resource/Mary_Harney",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Brigid_Laffan"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_374",
+    "subject": "http://dbpedia.org/resource/University_of_Reading",
+    "predicate": "http://dbpedia.org/ontology/chancellor",
+    "object": "http://dbpedia.org/resource/Association_of_Commonwealth_Universities",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Paul_Lindley"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_377",
+    "subject": "http://dbpedia.org/resource/University_of_East_Anglia",
+    "predicate": "http://dbpedia.org/ontology/chancellor",
+    "object": "http://dbpedia.org/resource/Karen_Jones",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Jenny_Abramsky"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_379",
+    "subject": "http://dbpedia.org/resource/Universiti_Tenaga_Nasional",
+    "predicate": "http://dbpedia.org/ontology/chancellor",
+    "object": "http://dbpedia.org/resource/Ahmad_Fuzi_Abdul_Razak",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Ramli_Ngah_Talib"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_418",
+    "subject": "http://dbpedia.org/resource/Darling_(2007_Indian_film)",
+    "predicate": "http://dbpedia.org/ontology/starring",
+    "object": "http://dbpedia.org/resource/Fardeen_Khan",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_487",
+    "subject": "http://dbpedia.org/resource/Powder_(film)",
+    "predicate": "http://dbpedia.org/ontology/productionCompany",
+    "object": "http://dbpedia.org/resource/Walt_Disney_Studios_Motion_Pictures",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_493",
+    "subject": "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier_(film)",
+    "predicate": "http://dbpedia.org/ontology/productionCompany",
+    "object": "http://dbpedia.org/resource/Walt_Disney_Pictures",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+          "http://dbpedia.org/ontology/productionCompany",
+          "http://dbpedia.org/resource/Walt_Disney_Pictures"
+        ],
+        "substitution": "subject",
+        "subject_steps": [
+          {
+            "source": "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+            "destination": "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier_(film)",
+            "direction": "reverse",
+            "triple": [
+              "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier_(film)"
+            ]
+          }
+        ],
+        "object_steps": [],
+        "branching": false
+      }
+    ],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_497",
+    "subject": "http://dbpedia.org/resource/Gangotri_(film)",
+    "predicate": "http://dbpedia.org/ontology/productionCompany",
+    "object": "http://dbpedia.org/resource/Walt_Disney_Studios_Motion_Pictures",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_5",
+    "subject": "http://dbpedia.org/resource/Pardis_Sabeti",
+    "predicate": "http://dbpedia.org/ontology/academicDiscipline",
+    "object": "http://dbpedia.org/resource/Bioinformatics",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Computational_biology",
+      "http://dbpedia.org/resource/Extended_evolutionary_synthesis",
+      "http://dbpedia.org/resource/Genetic_epidemiology"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_508",
+    "subject": "http://dbpedia.org/resource/David_(2013_Tamil_film)",
+    "predicate": "http://dbpedia.org/ontology/productionCompany",
+    "object": "http://dbpedia.org/resource/Bejoy_Nambiar",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Getaway_Films"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_509",
+    "subject": "http://dbpedia.org/resource/Danger:_Diabolik",
+    "predicate": "http://dbpedia.org/ontology/productionCompany",
+    "object": "http://dbpedia.org/resource/Dino_de_Laurentiis_Cinematografica",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_563",
+    "subject": "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier_(film)",
+    "predicate": "http://dbpedia.org/ontology/director",
+    "object": "http://dbpedia.org/resource/Norman_Foster_(director)",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 1,
+      "bounded": 1,
+      "two_hop": 0.0
+    },
+    "verification": "redirect_evidence",
+    "evidence": [
+      {
+        "matching_triple": [
+          "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+          "http://dbpedia.org/ontology/director",
+          "http://dbpedia.org/resource/Norman_Foster_(director)"
+        ],
+        "substitution": "subject",
+        "subject_steps": [
+          {
+            "source": "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+            "destination": "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier_(film)",
+            "direction": "reverse",
+            "triple": [
+              "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier",
+              "http://dbpedia.org/ontology/wikiPageRedirects",
+              "http://dbpedia.org/resource/Davy_Crockett:_King_of_the_Wild_Frontier_(film)"
+            ]
+          }
+        ],
+        "object_steps": [],
+        "branching": false
+      }
+    ],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_630",
+    "subject": "http://dbpedia.org/resource/Tamil_Nadu_Fisheries_University",
+    "predicate": "http://dbpedia.org/ontology/city",
+    "object": "http://dbpedia.org/resource/Tamil_Nadu",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Nagapattinam"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_632",
+    "subject": "http://dbpedia.org/resource/Amrita_Vishwa_Vidyapeetham",
+    "predicate": "http://dbpedia.org/ontology/city",
+    "object": "http://dbpedia.org/resource/Ettimadai",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Coimbatore"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_634",
+    "subject": "http://dbpedia.org/resource/University_of_Calicut",
+    "predicate": "http://dbpedia.org/ontology/city",
+    "object": "http://dbpedia.org/resource/Malappuram",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Tenhipalam",
+      "http://dbpedia.org/resource/Thrissur"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_638",
+    "subject": "http://dbpedia.org/resource/University_College_London",
+    "predicate": "http://dbpedia.org/ontology/city",
+    "object": "http://dbpedia.org/resource/London",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_640",
+    "subject": "http://dbpedia.org/resource/Pondicherry_University",
+    "predicate": "http://dbpedia.org/ontology/city",
+    "object": "http://dbpedia.org/resource/Pondicherry",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Kalapet"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_650",
+    "subject": "http://dbpedia.org/resource/Jaypee_University_of_Information_Technology",
+    "predicate": "http://dbpedia.org/ontology/city",
+    "object": "http://dbpedia.org/resource/Waknaghat",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Solan_district"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_655",
+    "subject": "http://dbpedia.org/resource/University_of_Sydney",
+    "predicate": "http://dbpedia.org/ontology/city",
+    "object": "http://dbpedia.org/resource/Sydney",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_673",
+    "subject": "http://dbpedia.org/resource/University_of_Victoria",
+    "predicate": "http://dbpedia.org/ontology/city",
+    "object": "http://dbpedia.org/resource/Victoria,_British_Columbia",
+    "label": 0,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 1
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.75
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [
+      [
+        "http://dbpedia.org/resource/David_Anderson_(British_Columbia_politician)",
+        "http://dbpedia.org/ontology/almaMater",
+        "http://dbpedia.org/resource/University_of_Victoria"
+      ],
+      [
+        "http://dbpedia.org/resource/David_Anderson_(British_Columbia_politician)",
+        "http://dbpedia.org/ontology/residence",
+        "http://dbpedia.org/resource/Victoria,_British_Columbia"
+      ]
+    ],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Greater_Victoria"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_696",
+    "subject": "http://dbpedia.org/resource/Albert_Einstein",
+    "predicate": "http://dbpedia.org/ontology/deathPlace",
+    "object": "http://dbpedia.org/resource/New_Jersey",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Princeton,_New_Jersey"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_707",
+    "subject": "http://dbpedia.org/resource/Vladimir_Mikhailovich_Myasishchev",
+    "predicate": "http://dbpedia.org/ontology/deathPlace",
+    "object": "http://dbpedia.org/resource/Soviet_Union",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_723",
+    "subject": "http://dbpedia.org/resource/Hanna_Neumann",
+    "predicate": "http://dbpedia.org/ontology/deathPlace",
+    "object": "http://dbpedia.org/resource/Ottawa",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_73",
+    "subject": "http://dbpedia.org/resource/Isaac_Newton",
+    "predicate": "http://dbpedia.org/ontology/birthPlace",
+    "object": "http://dbpedia.org/resource/Lincolnshire",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Woolsthorpe-by-Colsterworth"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_76",
+    "subject": "http://dbpedia.org/resource/Teruko_Ishizaka",
+    "predicate": "http://dbpedia.org/ontology/birthPlace",
+    "object": "http://dbpedia.org/resource/Yamagata",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Empire_of_Japan",
+      "http://dbpedia.org/resource/Yamagata_(city)"
+    ]
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_77",
+    "subject": "http://dbpedia.org/resource/Robert_Bell_(geologist)",
+    "predicate": "http://dbpedia.org/ontology/birthPlace",
+    "object": "http://dbpedia.org/resource/Toronto",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": []
+  },
+  {
+    "statement_id": "http://swc2017.aksw.org/task2/dataset/stmt_94",
+    "subject": "http://dbpedia.org/resource/Maxwell_McCombs",
+    "predicate": "http://dbpedia.org/ontology/birthPlace",
+    "object": "http://dbpedia.org/resource/Alabama",
+    "label": 1,
+    "decisions": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0
+    },
+    "scores": {
+      "exact": 0,
+      "forward": 0,
+      "either": 0,
+      "bounded": 0,
+      "two_hop": 0.0
+    },
+    "verification": "insufficient_evidence",
+    "evidence": [],
+    "cycle": false,
+    "ambiguous": false,
+    "truncated": false,
+    "historical_path": [],
+    "alternative_objects": [
+      "http://dbpedia.org/resource/Birmingham,_Alabama"
+    ]
+  }
+]

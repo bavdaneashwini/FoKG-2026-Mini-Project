@@ -1,0 +1,547 @@
+[
+  {
+    "fold": 1,
+    "stratification": "predicate and label",
+    "fit_claims": 612,
+    "validation_claims": 153,
+    "promotion_threshold": null,
+    "inner_threshold_trials": [
+      {
+        "threshold": 0.95,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.9,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.85,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.8,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.75,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      }
+    ],
+    "rules": []
+  },
+  {
+    "fold": 2,
+    "stratification": "predicate and label",
+    "fit_claims": 612,
+    "validation_claims": 153,
+    "promotion_threshold": null,
+    "inner_threshold_trials": [
+      {
+        "threshold": 0.95,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.9,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.85,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.8,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.75,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      }
+    ],
+    "rules": [
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/affiliation",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/region",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      },
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/almaMater",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/restingPlace",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      },
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/institution",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/residence",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      },
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/location",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/location",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      },
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/training",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/birthPlace",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      }
+    ]
+  },
+  {
+    "fold": 3,
+    "stratification": "predicate and label",
+    "fit_claims": 612,
+    "validation_claims": 153,
+    "promotion_threshold": 0.75,
+    "inner_threshold_trials": [
+      {
+        "threshold": 0.95,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.9,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.85,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.8,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.75,
+        "added_tp": 1,
+        "added_fp": 1,
+        "balanced_accuracy_gain": 2.1360218728639583e-05
+      }
+    ],
+    "rules": [
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/affiliation",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/region",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      },
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/almaMater",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/residence",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      },
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/almaMater",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/restingPlace",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      },
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/education",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/deathPlace",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      },
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/institution",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/deathPlace",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      },
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/institution",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/residence",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      },
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/location",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/location",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      },
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/training",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/birthPlace",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      }
+    ]
+  },
+  {
+    "fold": 4,
+    "stratification": "predicate and label",
+    "fit_claims": 612,
+    "validation_claims": 153,
+    "promotion_threshold": null,
+    "inner_threshold_trials": [
+      {
+        "threshold": 0.95,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.9,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.85,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.8,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.75,
+        "added_tp": 0,
+        "added_fp": 1,
+        "balanced_accuracy_gain": -0.0016233766233766235
+      }
+    ],
+    "rules": [
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/affiliation",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/region",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      },
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/almaMater",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/restingPlace",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      },
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/institution",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/residence",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      },
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/location",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/location",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      },
+      {
+        "target_predicate": "http://dbpedia.org/ontology/city",
+        "hops": [
+          {
+            "predicate": "http://dbpedia.org/ontology/training",
+            "forward": false
+          },
+          {
+            "predicate": "http://dbpedia.org/ontology/birthPlace",
+            "forward": true
+          }
+        ],
+        "confidence": 0.75,
+        "positive_training_ids": [
+          "http://swc2017.aksw.org/task2/dataset/stmt_638",
+          "http://swc2017.aksw.org/task2/dataset/stmt_655"
+        ],
+        "negative_training_ids": []
+      }
+    ]
+  },
+  {
+    "fold": 5,
+    "stratification": "predicate and label",
+    "fit_claims": 612,
+    "validation_claims": 153,
+    "promotion_threshold": null,
+    "inner_threshold_trials": [
+      {
+        "threshold": 0.95,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.9,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.85,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.8,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      },
+      {
+        "threshold": 0.75,
+        "added_tp": 0,
+        "added_fp": 0,
+        "balanced_accuracy_gain": 0.0
+      }
+    ],
+    "rules": []
+  }
+]

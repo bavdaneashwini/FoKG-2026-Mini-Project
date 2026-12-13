@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Methodology{% endblock %}
+{% block content %}
+<header class="page-header"><h1>Methodology</h1><p>From an RDF statement to a reproducible prediction with inspectable graph evidence.</p></header>
+<article class="panel prose">
+  <h2>RDF statements and reference graph</h2>
+  <p>An RDF triple connects a subject to an object through a predicate. For a film credit, the film is the subject, the director relation is the predicate, and the person is the object. The FoKG files describe each claim with a statement identifier and three RDF terms. Training statements also store a truth label.</p>
+  {% if dataset %}<p>The frozen reference graph contains {{ "{:,}".format(dataset.triples) }} triples. The course splits include {{ dataset.labeled }} labeled training statements and {{ dataset.unlabeled }} unlabeled test statements across {{ dataset.predicates }} predicates.</p>{% endif %}
+  <p>The team merged the supplied reference graph with triples retrieved from DBpedia around entities in both course splits. The enrichment retrieved incoming and outgoing statements and kept triples with URI endpoints and either a DBpedia ontology predicate or RDF type. The graph snapshot is loaded locally when the application starts.</p>
+
+  <h2>Exact verification and redirect-aware entity resolution</h2>
+  <p>A claim scores 1 if its full triple appears in the graph. For a miss, the checker considers a single DBpedia <code>wikiPageRedirects</code> edge in either direction at the subject or the object. It keeps the original predicate and checks the resulting triple against the graph.</p>
+  <p>The resolved claim scores 1 when the qualifying proofs identify one distinct matching triple, no qualifying proof follows a branching redirect, and the bounded search finishes without truncation. All other misses score 0. Review the stored graph triple and any redirect edges to see how a decision was reached. Other objects shown for the same subject and predicate provide context.</p>
+
+  <h2>Prediction generation and GERBIL</h2>
+  <p>The Flask application and the batch script use the same checker. The script writes a Turtle file per split, with each statement identifier paired with a binary RDF double. GERBIL uses the Fact Checking task to score the FoKG 2026 Train and Test submissions against their respective reference datasets.</p>
+  <p>The <a href="{{ url_for('evaluation') }}">evaluation dashboard</a> links to the official results and reports local training metrics. Accuracy is the share of correct decisions. Precision measures how many positive decisions are correct, recall measures how many labeled true claims were found, and F1 is their harmonic mean. ROC-AUC summarizes true-positive and false-positive rates over score thresholds.</p>
+
+  <h2>Scientific limitations</h2>
+  <p>A score of 0 leaves a claim unresolved because DBpedia coverage is incomplete. A stored triple may contain outdated or incorrect information. DBpedia redirects can connect closely related topics, so entity substitution can introduce semantic errors. The binary scores represent evidence decisions.</p>
+  <p>The team identified redirect opportunities on the labeled training set. The shared graph also includes neighborhoods of entities from both course splits. The official test ROC-AUC describes performance on the FoKG test split with this graph snapshot. Test labels are held by GERBIL. Performance on a different graph or benchmark remains an open question.</p>
+</article>
+{% endblock %}
