@@ -66,3 +66,6 @@ experiments/v3_direct/
 # Final experiment backup copies
 experiments/final/*.py
 experiments/final/*.ttl
+
+# Regenerated research predictions. Keep the evaluation reports and submission files.
+/experiments/redirect_evaluation/predictions/
