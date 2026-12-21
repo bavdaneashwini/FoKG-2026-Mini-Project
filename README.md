@@ -138,6 +138,6 @@ Expect **23 passing tests** across the two suites.
 |---|---|
 | Ashwini Bavdane | [@bavdaneashwini](https://github.com/bavdaneashwini) |
 | Aaliyah Javed Shaikh | [@aaliyah2003](https://github.com/aaliyah2003) |
-| Aditi | — |
+| Adithi Damodar Shetty | [@adithishetty31](https://github.com/adithishetty31) |
 
 The research notes document the earlier experiments, source attribution, and academic disclosure. [Research notes and reproducibility](experiments/research-notes.md) · [DBpedia](https://www.dbpedia.org/)
